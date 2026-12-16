@@ -36,13 +36,13 @@
 }
 .job:not(:first-child) { opacity: 0 }
 .job-date {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-  color: #2c2c2c;
+  color: var(--ink);
   background: #f1eee8;
-  border: 1px solid #14141410;
-  padding: 7px 16px;
-  letter-spacing: .01em;
+  border: 1px solid #14141414;
+  padding: 7px 18px;
+  letter-spacing: .015em;
 }
 .job-body {
   display: flex;
