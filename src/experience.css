@@ -21,8 +21,8 @@
   grid-area: 1 / 1;
   cursor: inherit;
   width: var(--card);
-  aspect-ratio: 3 / 4;
-  padding: clamp(28px, 3vw, 36px) clamp(20px, 2.2vw, 28px);
+  aspect-ratio: 3 / 3.7;
+  padding: clamp(36px, 3.6vw, 46px) clamp(20px, 2.2vw, 28px);
   background: white;
   border: 1px solid #1414140d;
   border-radius: 24px;
@@ -36,14 +36,19 @@
 }
 .job:not(:first-child) { opacity: 0 }
 .job-date {
-  font-size: 13.5px;
-  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c2c2c;
+  background: #f1eee8;
+  border: 1px solid #14141410;
+  padding: 7px 16px;
+  letter-spacing: .01em;
 }
 .job-body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   width: 100%;
 }
 .job-meta {
@@ -51,6 +56,11 @@
   font-size: 15px;
   font-weight: 500;
   text-wrap: balance;
+}
+.job-rule {
+  width: 28px;
+  height: 1px;
+  background: #1414141c;
 }
 .job-headline {
   display: flex;
@@ -82,9 +92,9 @@
 @media (max-width: 767px) {
   .carousel { --card: clamp(244px, 72vw, 286px) }
   .track { padding: 32px 0 44px }
-  .job { border-radius: 20px; padding: 26px 18px }
-  .job-date { font-size: 12.5px; padding: 5px 12px }
-  .job-body { gap: 14px }
+  .job { border-radius: 20px; padding: 32px 18px }
+  .job-date { font-size: 14px; padding: 6px 14px }
+  .job-body { gap: 12px }
   .job-meta { font-size: 14px }
   .job-headline { font-size: clamp(16.5px, 4.4vw, 19px); gap: 6px }
   .job .pill { min-height: 38px; padding-inline: 16px }

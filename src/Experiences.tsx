@@ -55,14 +55,14 @@ function CaseStudy({ job, lang, close }: { job: Experience; lang: Lang; close: (
           {content.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
         </div>
         <p>{content.description}</p>
-        <h4>{t.work}</h4>
-        {content.work.map(([title, text]) => <p key={title}><strong>{title}</strong>{text}</p>)}
         <h4>{t.results}</h4>
         <ul className="list-disc pl-4">
           {content.results.map(result => <li key={result}>
             {result.split('**').map((part, i) => i % 2 ? <b key={i}>{part}</b> : part)}
           </li>)}
         </ul>
+        <h4>{t.work}</h4>
+        {content.work.map(([title, text]) => <p key={title}><strong>{title}</strong>{text}</p>)}
       </article>
     </div>
   </Modal>
@@ -198,6 +198,7 @@ export function Experiences({ lang }: { lang: Lang }) {
             <span className="tag job-date">{job.date}</span>
             <div className="job-body">
               <span className="job-meta">{content.title}</span>
+              <span className="job-rule" aria-hidden="true" />
               <strong className="job-headline">
                 {content.cardLines.map(line => <span key={line}>{line}</span>)}
               </strong>
