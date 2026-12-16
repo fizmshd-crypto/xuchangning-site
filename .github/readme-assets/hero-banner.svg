@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">许长宁个人数字名片 — Xu Changning</title>
+  <desc id="hero-desc">暖奶油白极简风格的个人品牌与内容操盘作品集仓库头图，展示核心定位、五项能力标签与项目预览卡片。</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="100%" stop-color="#F3F0EA"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#282015" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="360" rx="28" fill="url(#bg-grad)" stroke="#141414" stroke-opacity="0.08" stroke-width="1.5"/>
+
+  <!-- Subtle Motif: 4-point star top-right -->
+  <g transform="translate(1124 54)" opacity="0.85">
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#141414" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 4"/>
+    <path d="M0 -13 Q2 -2 13 0 Q2 2 0 13 Q-2 2 -13 0 Q-2 -2 0 -13 Z" fill="#141414"/>
+  </g>
+
+  <!-- Left: Brand Identity & 5 Capability Pills -->
+  <g id="hero-copy" transform="translate(64 58)">
+    <rect x="0" y="0" width="212" height="34" rx="17" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.09"/>
+    <circle cx="20" cy="17" r="4.5" fill="#5D9C3B"/>
+    <text x="34" y="23" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#2C2C2C">个人数字名片 · 开源代码</text>
+
+    <text x="0" y="106" font-family="'Songti SC', 'Noto Serif SC', Georgia, serif" font-size="56" font-weight="700" fill="#141414" letter-spacing="3">许长宁</text>
+    <text x="196" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="500" fill="#666666">Xu Changning</text>
+
+    <text x="0" y="152" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="22" font-weight="400" fill="#3D3C3A">用内容驱动增长，用作品记录路径。</text>
+
+    <!-- Row 1 Pills -->
+    <g transform="translate(0 186)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#141414">
+      <rect x="0" y="0" width="124" height="40" rx="14" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.07"/>
+      <rect x="10" y="8" width="24" height="24" rx="7" fill="#E7F4DF"/>
+      <circle cx="22" cy="20" r="5" fill="#5D9C3B"/>
+      <text x="42" y="26">账号操盘</text>
+
+      <rect x="136" y="0" width="124" height="40" rx="14" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.07"/>
+      <rect x="146" y="8" width="24" height="24" rx="7" fill="#ECE7FA"/>
+      <circle cx="158" cy="20" r="5" fill="#7D5FE0"/>
+      <text x="178" y="26">内容增长</text>
+
+      <rect x="272" y="0" width="124" height="40" rx="14" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.07"/>
+      <rect x="282" y="8" width="24" height="24" rx="7" fill="#FBECE1"/>
+      <circle cx="294" cy="20" r="5" fill="#DA8249"/>
+      <text x="314" y="26">深度写作</text>
+    </g>
+
+    <!-- Row 2 Pills -->
+    <g transform="translate(0 236)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="17" font-weight="600" fill="#141414">
+      <rect x="0" y="0" width="136" height="40" rx="14" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.07"/>
+      <rect x="10" y="8" width="24" height="24" rx="7" fill="#E5EFF9"/>
+      <circle cx="22" cy="20" r="5" fill="#4F84C4"/>
+      <text x="42" y="26">AI 工作流</text>
+
+      <rect x="148" y="0" width="136" height="40" rx="14" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.07"/>
+      <rect x="158" y="8" width="24" height="24" rx="7" fill="#F6E9EE"/>
+      <circle cx="170" cy="20" r="5" fill="#BE6F8D"/>
+      <text x="190" y="26">AI 自媒体</text>
+    </g>
+  </g>
+
+  <!-- Right: Tilted Apple-style Specimen Cards -->
+  <g id="hero-proof" transform="translate(650 48)">
+    <!-- Back tilted card -->
+    <g transform="translate(215 24) rotate(7)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="220" height="260" rx="22" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.08"/>
+      <rect x="52" y="24" width="116" height="28" rx="14" fill="#F1EEE8"/>
+      <text x="110" y="43" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#2C2C2C">中 / EN 双语</text>
+      <text x="110" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="600" fill="#141414">React + Vite</text>
+      <text x="110" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="600" fill="#141414">TypeScript</text>
+      <text x="110" y="166" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" fill="#666666">35 张 WebP 压缩</text>
+      <rect x="44" y="198" width="132" height="36" rx="18" fill="#141414"/>
+      <text x="110" y="221" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">零报错构建 ✓</text>
+    </g>
+
+    <!-- Front main card -->
+    <g transform="translate(10 10) rotate(-3)" filter="url(#card-shadow)">
+      <rect x="0" y="0" width="240" height="278" rx="24" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.09"/>
+      <rect x="42" y="26" width="156" height="30" rx="15" fill="#F1EEE8" stroke="#141414" stroke-opacity="0.08"/>
+      <text x="120" y="46" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600" fill="#141414">2024.03 — 2026.10</text>
+
+      <text x="120" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="500" fill="#666666">多赛道内容操盘 · 4 段实战</text>
+      <line x1="104" y1="120" x2="136" y2="120" stroke="#141414" stroke-opacity="0.16" stroke-width="1.5"/>
+
+      <text x="120" y="156" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="21" font-weight="700" fill="#141414">3D 磨砂环绕</text>
+      <text x="120" y="186" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="21" font-weight="700" fill="#141414">案例弹窗与文件夹</text>
+
+      <rect x="52" y="216" width="136" height="38" rx="19" fill="#141414"/>
+      <text x="120" y="240" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">展开案例 →</text>
+    </g>
+  </g>
+</svg>
