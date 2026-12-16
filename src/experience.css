@@ -1,84 +1,77 @@
 #experience { padding-bottom: 0 }
 .carousel {
-  --card: clamp(460px, 37vw, 520px);
-  --gap: 24px;
+  --card: clamp(270px, 23vw, 306px);
+  position: relative;
+  max-width: 1440px;
+  margin: 16px auto 0;
   overflow: clip;
-  padding: 36px 0 56px;
-  max-width: 1560px;
-  margin: auto;
-  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  isolation: isolate;
 }
 .track {
-  position: relative;
-  display: flex;
-  width: max-content;
-  left: max(5%, (100% - 1160px) / 2);
-  animation: conveyor 40s linear infinite;
+  display: grid;
+  place-items: center;
+  padding: 50px 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
 }
-@keyframes conveyor { to { transform: translateX(-50%) } }
-.carousel:hover .track, .track:has(:focus-visible), body:has(dialog[open]) .track {
-  animation-play-state: paused;
-}
+.track:active { cursor: grabbing }
 .job {
+  grid-area: 1 / 1;
+  cursor: inherit;
   width: var(--card);
-  margin-right: var(--gap);
-  border-radius: 24px;
+  aspect-ratio: 3 / 4;
+  padding: calc(var(--card) * .10) calc(var(--card) * .09);
   background: white;
-  padding: 30px;
-  border: 1px solid #1414140f;
-  box-shadow: var(--shadow);
+  border: 1px solid #1414140d;
+  border-radius: 24px;
+  box-shadow: 0 2px 4px #29211308, 0 18px 35px -15px #41392924, 0 34px 18px -32px #40332133;
   display: flex;
   flex-direction: column;
+  align-items: start;
   text-align: left;
-  transition: transform .25s, box-shadow .25s;
+  will-change: transform, opacity;
 }
-.job:first-child { position: absolute; right: 100%; height: 100% }
-.job:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -12px #1414141a }
+.job:not(:first-child) { opacity: 0 }
 .job-meta {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 14px;
-  color: #2c2c2c;
-  font-weight: 600;
-  text-align: right;
+  color: #55534e;
+  font-size: 15px;
+  font-weight: 500;
+  margin-block: auto 16px;
+  text-wrap: balance;
 }
 .job > strong {
-  font-size: clamp(22px, 1.7vw, 24px);
-  line-height: 1.35;
-  letter-spacing: -.01em;
-  margin: 24px 0 14px;
+  font-weight: 600;
+  font-size: clamp(20px, 1.65vw, 23px);
+  line-height: 1.5;
+  letter-spacing: -.02em;
+  word-break: keep-all;
   text-wrap: balance;
-  flex: 1;
 }
-.summary {
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  margin-top: 22px;
-  border-top: 1px solid #1414140f;
-  padding-top: 18px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--secondary);
+.job .pill { margin-top: auto }
+.carousel > .round {
+  position: absolute;
+  top: calc(50% - 23px);
+  z-index: 12;
+  width: 46px;
+  height: 46px;
+  background: #ffffffd9;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 20px #2c241817;
 }
-.summary .pill { font-size: 13px; min-height: 38px; padding: 0 15px }
-@media (max-width: 1023px) {
-  .carousel { --card: 430px; --gap: 16px }
-  .job { padding: 24px }
-}
+.carousel > :first-child { left: 4% }
+.carousel > :last-child { right: 4% }
 @media (max-width: 767px) {
-  .carousel { --card: min(88vw, 340px); --gap: 14px; mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent) }
-  .track { left: calc((100% - var(--card)) / 2) }
-  .job { padding: 22px }
-  .job-meta { flex-direction: column; align-items: start; text-align: left }
-  .job > strong { font-size: 19px; margin-top: 16px }
-  .summary { flex-direction: column }
-}
-@media (prefers-reduced-motion: reduce) {
-  .track { animation-play-state: paused }
+  .carousel { --card: clamp(226px, 68vw, 280px) }
+  .track { padding: 32px 0 44px }
+  .job { border-radius: 20px }
+  .job-meta { font-size: 14px; margin-bottom: 12px }
+  .job > strong { font-size: clamp(18px, 5vw, 21px) }
+  .job .pill { min-height: 38px; padding-inline: 15px }
+  .carousel > .round { width: 38px; height: 38px; top: calc(50% - 25px) }
+  .carousel > :first-child { left: 2% }
+  .carousel > :last-child { right: 2% }
 }
 
 html:has(dialog[open]) { overflow: hidden }

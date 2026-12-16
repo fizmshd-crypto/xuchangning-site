@@ -4,7 +4,12 @@ import { copy, motto, portrait, skills, type Lang } from './data/site'
 import './hero.css'
 
 const icons = [Layers, ChartNoAxesCombined, PenLine, Workflow, Clapperboard]
-const angles = [-144, -72, 72, 144, 0, -36, 36, 180]
+// Each pair is the starting longitude and height band on the cylinder.
+const slots = [
+  [-25, 0], [-10, 1], [45, 1], [138, 0], [-132, 2],
+  [-49, 2], [37, 2], [60, 0], [-105, 0], [-115, 1], [171, 1],
+]
+const prints = ['ridge', 'moon', 'paper', 'arcade', 'dunes', 'shutters']
 
 function Seal() {
   return <svg className="seal" viewBox="0 0 100 100" role="img" aria-label={motto}>
@@ -27,18 +32,22 @@ function Orbit({ lang }: { lang: Lang }) {
     function draw(time: number) {
       const delta = Math.min(time - last, 50)
       last = time
-      const hovering = root.matches(':hover') && !root.matches(':active')
+      const hovering = root.matches(':hover')
       speed += ((hovering ? 0.08 : 1) - speed) * delta / 220
-      if (!reduce.matches) phase += delta * speed * 2 * Math.PI / 34000
+      phase = reduce.matches ? 0 : phase + delta * speed * 2 * Math.PI / 29800
       cards.forEach((card, i) => {
-        const angle = phase + angles[i] * Math.PI / 180
+        const [longitude, band] = slots[i]
+        const angle = phase + longitude * Math.PI / 180
         const x = Math.sin(angle), depth = Math.cos(angle)
-        const y = 30 * depth + x * 3 + (i >= skills.length ? 3 : 0)
-        const layer = depth > 0 ? '30' : '10'
+        const y = [14, 41, 67][band] + depth * [-4, 11, 12][band] + x * 3
+        const z = depth * 13
+        const radius = 33 / (1 - z / 95)
+        const layer = String(20 + Math.round(depth * 10))
         if (card.style.zIndex !== layer) card.style.zIndex = layer
-        card.style.opacity = String(0.91 + depth * 0.09)
-        card.style.transform = `translate(-50%, -50%) translate3d(${x * 41}cqw, ${y}cqh, 0)
-          perspective(620px) rotateY(${x * -32}deg) rotateZ(${x * 11}deg) scale(${1 + depth * 0.13})`
+        card.style.opacity = String(0.84 + depth * 0.16)
+        card.style.transform = `translate(-50%, -50%) translate(${x * radius}cqw, ${y}cqh)
+          perspective(95cqw) translateZ(${z}cqw)
+          rotateY(${x * 61}deg) rotateZ(${x * 10}deg) rotateX(${depth * 5}deg)`
       })
       if (!reduce.matches) frame = requestAnimationFrame(draw)
     }
@@ -72,9 +81,7 @@ function Orbit({ lang }: { lang: Lang }) {
         <span><Icon size={18} strokeWidth={1.8} /></span>{skill[lang]}
       </div>
     })}
-    <i aria-hidden="true" className="glass art moon" />
-    <i aria-hidden="true" className="glass art paper" />
-    <i aria-hidden="true" className="glass art folds" />
+    {prints.map(print => <i aria-hidden="true" key={print} className={'glass art ' + print} />)}
   </div>
 }
 
@@ -92,6 +99,12 @@ export function Hero({ lang }: { lang: Lang }) {
     </div>
     <div className="scene">
       <img className="portrait" src={portrait} alt={t.name} width="1024" height="1024" />
+      <svg aria-hidden="true" className="absolute size-0">
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+      </svg>
       <Orbit lang={lang} />
     </div>
   </>
