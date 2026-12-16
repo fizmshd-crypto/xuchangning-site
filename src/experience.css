@@ -1,0 +1,155 @@
+#experience { padding-bottom: 0 }
+.carousel {
+  --card: clamp(460px, 37vw, 520px);
+  --gap: 24px;
+  overflow: clip;
+  padding: 36px 0 56px;
+  max-width: 1560px;
+  margin: auto;
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+.track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  left: max(5%, (100% - 1160px) / 2);
+  animation: conveyor 40s linear infinite;
+}
+@keyframes conveyor { to { transform: translateX(-50%) } }
+.carousel:hover .track, .track:has(:focus-visible), body:has(dialog[open]) .track {
+  animation-play-state: paused;
+}
+.job {
+  width: var(--card);
+  margin-right: var(--gap);
+  border-radius: 24px;
+  background: white;
+  padding: 30px;
+  border: 1px solid #1414140f;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform .25s, box-shadow .25s;
+}
+.job:first-child { position: absolute; right: 100%; height: 100% }
+.job:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -12px #1414141a }
+.job-meta {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: #2c2c2c;
+  font-weight: 600;
+  text-align: right;
+}
+.job > strong {
+  font-size: clamp(22px, 1.7vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  margin: 24px 0 14px;
+  text-wrap: balance;
+  flex: 1;
+}
+.summary {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 22px;
+  border-top: 1px solid #1414140f;
+  padding-top: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--secondary);
+}
+.summary .pill { font-size: 13px; min-height: 38px; padding: 0 15px }
+@media (max-width: 1023px) {
+  .carousel { --card: 430px; --gap: 16px }
+  .job { padding: 24px }
+}
+@media (max-width: 767px) {
+  .carousel { --card: min(88vw, 340px); --gap: 14px; mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent) }
+  .track { left: calc((100% - var(--card)) / 2) }
+  .job { padding: 22px }
+  .job-meta { flex-direction: column; align-items: start; text-align: left }
+  .job > strong { font-size: 19px; margin-top: 16px }
+  .summary { flex-direction: column }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track { animation-play-state: paused }
+}
+
+html:has(dialog[open]) { overflow: hidden }
+dialog { margin: auto; color: var(--ink); border: none; padding: 0 }
+dialog::backdrop { background: #14141473; backdrop-filter: blur(8px) }
+.detail {
+  width: min(1040px, 94vw);
+  max-width: none;
+  max-height: 86dvh;
+  border-radius: 28px;
+  background: white;
+  overscroll-behavior: contain;
+}
+.case-layout { display: grid; grid-template-columns: 1fr 1fr; height: min(780px, 86dvh) }
+.gallery, .review { padding: 36px; overflow: auto; min-width: 0 }
+.gallery {
+  background: #f5f3ee;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+.slides { position: relative; width: 100%; flex: 1; min-height: 180px }
+.slides .thumbnail { position: absolute; inset: 0; width: fit-content; max-width: 75%; margin: auto }
+.slides img { width: auto; height: 100%; object-fit: contain; border-radius: 10px }
+.caption { font-size: 13px; padding: 6px 14px; border-radius: 18px; background: #fff }
+.gallery strong { padding: 14px 8px; font-size: 14px; border-radius: 14px; background: white }
+.gallery small { font-size: 12px; color: var(--secondary) }
+.dot { display: grid; width: 22px; height: 26px; place-items: center }
+.dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #c6c3be }
+.dot[aria-current=true]::before { background: var(--ink) }
+.review { color: var(--body); line-height: 1.75; font-size: 15px }
+.review h3 { font-size: 22px; font-weight: 600; margin: 14px 0 }
+.highlight { display: block; padding: 18px; background: var(--subtle); border-radius: 16px; font-size: 17px }
+.review h4 { margin: 28px 0 14px; font-size: 19px; font-weight: 600 }
+.review p, .review li { margin-bottom: 16px; color: #535353 }
+.review p strong { display: block; margin-bottom: 4px }
+.review strong, .review b { color: var(--ink) }
+
+.thumbnail { position: relative; cursor: zoom-in }
+.thumbnail > svg {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fffd;
+}
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; background: transparent }
+.lightbox::backdrop { background: #0a0a0ae6 }
+.viewer { height: 100%; display: flex; overflow: auto; overscroll-behavior: contain }
+.viewer button { margin: auto; cursor: zoom-in; flex-shrink: 0 }
+.viewer img { width: auto; max-height: 96dvh; max-width: 96vw }
+.viewer .enlarged { cursor: zoom-out }
+.viewer .enlarged img { max-height: none; max-width: none; min-height: 135dvh }
+.round.prev, .round.next, .round.close { position: absolute; z-index: 1 }
+.round.prev, .round.next { top: calc(50% - 20px) }
+.round.prev { left: 0 }
+.round.next { right: 0 }
+.lightbox .prev { left: 12px }
+.lightbox .next { right: 12px }
+.round.close { top: 14px; right: 14px }
+@media (max-width: 1023px) {
+  .case-layout { display: block; height: auto; max-height: 86dvh; overflow: auto; overscroll-behavior: contain }
+  .gallery, .review { padding: 24px 18px }
+  .gallery { padding-top: 48px }
+  .gallery strong { font-size: 12px }
+  .slides { flex: none; height: min(44dvh, 440px) }
+  .review h3 { font-size: 20px }
+}

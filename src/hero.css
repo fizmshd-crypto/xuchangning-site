@@ -1,0 +1,181 @@
+#home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(720px, 100svh);
+  padding-top: max(114px, 15svh);
+  overflow: clip;
+  text-align: center;
+}
+.intro { position: relative; z-index: 1; margin-bottom: clamp(28px, 4svh, 54px) }
+.intro h1 {
+  font: 700 clamp(48px, 6vw, 76px)/1.12 var(--serif);
+  letter-spacing: .08em;
+  text-indent: .08em;
+}
+:lang(en) .intro h1 { letter-spacing: -.035em; text-indent: 0 }
+.intro p {
+  color: #42413f;
+  margin: clamp(14px, 2svh, 24px) auto clamp(22px, 3svh, 32px);
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.intro .pill { padding-inline: 24px; min-height: 48px; font-size: 16px }
+.seal {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 96px;
+  animation: spin-slow 24s linear infinite;
+}
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1080px, 121svh);
+  min-height: 370px;
+  max-height: 660px;
+  flex: 1;
+  margin: auto auto 0;
+}
+.portrait {
+  position: absolute;
+  z-index: 20;
+  height: 125%;
+  width: auto;
+  max-width: none;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 26% 31% at 51% 43%, black 67%, transparent 83%),
+    radial-gradient(ellipse 40% 36% at 44% 89%, black 78%, transparent 95%);
+}
+.scene::after {
+  content: '';
+  position: absolute;
+  z-index: 21;
+  inset: 80% 0 0;
+  background: linear-gradient(transparent, var(--page));
+  pointer-events: none;
+}
+.orbit { position: absolute; inset: 0; container-type: size }
+.glass {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 68%);
+  border: 1px solid rgb(255 255 255 / 85%);
+  box-shadow: 0 16px 40px -12px #1414141a, inset 0 1px 0 #ffffffd9, 0 1px 3px #28201514;
+  backdrop-filter: blur(18px) saturate(120%);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .glass {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    width: clamp(158px, 19cqw, 194px);
+    height: clamp(66px, 8.3cqw, 86px);
+    will-change: transform, opacity;
+  }
+  :lang(en) .glass { font-size: clamp(13px, 1.55cqw, 16px); gap: 7px }
+}
+.glass span {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: #e7f4df;
+  color: #5d9c3b;
+}
+.glass:nth-child(2) span { background: #ece7fa; color: #7d5fe0 }
+.glass:nth-child(3) span { background: #fbece1; color: #da8249 }
+.glass:nth-child(4) span { background: #e5eff9; color: #4f84c4 }
+.glass:nth-child(5) span { background: #f6e9ee; color: #be6f8d }
+.art {
+  width: 13cqw;
+  height: 8.5cqw;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fbfbfb, #adadad 40%, #454545 41%, #ccc 55%, #fafafa);
+}
+.moon { background: radial-gradient(circle at 20% 24%, #fff, #666 3%, #272727 5%, #141414 60%) }
+.moon::after {
+  content: '';
+  width: 85%;
+  aspect-ratio: 1;
+  margin-top: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 78%, #111 50%, #555 61%, #eee 70%, white);
+}
+.paper { background: linear-gradient(115deg, #494949, #ddd 46%, white) }
+.paper::after {
+  content: '';
+  transform: rotate(-18deg) translateY(10%);
+  width: 68%;
+  height: 110%;
+  border: 10px solid #fafafa;
+  background: repeating-linear-gradient(#aaa 0 1px, #fafafa 1px 5px);
+  box-shadow: 1px 2px 10px #0002;
+}
+.hero-foot {
+  position: absolute;
+  inset: auto 0 clamp(22px, 4svh, 46px);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  text-align: left;
+  align-items: center;
+  font-size: 14px;
+  color: #55534e;
+}
+.hero-foot span:last-child { text-align: right }
+@media (min-width: 768px) and (max-width: 920px) {
+  :lang(en) .intro p { max-width: calc(100% - 200px) }
+  .glass:not(.art) { width: 150px }
+}
+@media (max-width: 767px) {
+  #home { min-height: auto; padding-top: 105px }
+  .intro h1 { font-size: 44px }
+  :lang(en) .intro h1 { font-size: clamp(29px, 8vw, 42px) }
+  .intro p { font-size: 16px; max-width: 360px }
+  .intro .pill { padding-inline: 15px; min-height: 43px; font-size: 14px }
+  :lang(en) .intro .pill { padding-inline: 11px; font-size: 13px }
+  .seal { width: 64px; top: -15px; right: -9px }
+  :lang(en) .seal { width: 44px; top: -31px }
+  .intro { margin-bottom: 20px }
+  .scene { flex: none; margin-top: 0 }
+  .scene::after { display: none }
+  .portrait {
+    position: relative;
+    width: min(100%, 430px);
+    height: auto;
+    margin-block: max(-16%, -69px) 0;
+    mask-image: linear-gradient(transparent 12%, black 23% 80%, transparent 99%),
+      linear-gradient(90deg, transparent, black 12% 85%, transparent);
+    mask-composite: intersect;
+  }
+  .orbit {
+    position: relative;
+    margin: 0 auto;
+    max-width: 380px;
+    padding: 0 16px;
+    container-type: normal;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .glass { gap: 7px; font-size: 14px; height: 50px; border-radius: 16px }
+  :lang(en) .glass { font-size: 13px }
+  .glass:nth-child(5) { grid-column: span 2; width: calc(50% - 5px); justify-self: center }
+  .art { display: none }
+  .hero-foot { position: static; display: flex; justify-content: center; padding: 26px 0; font-size: 12px }
+  .hero-foot span { display: none }
+}
