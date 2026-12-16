@@ -13,9 +13,9 @@ const prints = ['ridge', 'moon', 'paper', 'arcade', 'dunes', 'shutters']
 
 function Seal() {
   return <svg className="seal" viewBox="0 0 100 100" role="img" aria-label={motto}>
-    <defs><path id="ring" d="M50 14a36 36 0 1 1 0 72a36 36 0 1 1 0-72" /></defs>
-    <text fontSize="16" fill="currentColor">
-      <textPath href="#ring" textLength="224">{motto} · </textPath>
+    <defs><path id="ring" d="M14 50a36 36 0 1 1 72 0a36 36 0 1 1 -72 0" /></defs>
+    <text fontSize="15.5" fill="currentColor">
+      <textPath href="#ring" textLength="222">{motto} · </textPath>
     </text>
     <path d="M50 34 Q52 48 66 50 Q52 52 50 66 Q48 52 34 50 Q48 48 50 34" />
   </svg>

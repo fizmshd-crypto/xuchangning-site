@@ -171,20 +171,20 @@
 }
 @media (max-width: 767px) {
   .folders { --width: clamp(74px, 22vw, 132px); --spacing: 31vw; --scale: .15; height: 320px }
-  .folders:has(.open:not(.empty)) { height: 490px }
+  .folders:has(.open:not(.empty)) { height: 530px }
   .folder-name { flex-direction: column; gap: 2px; font-size: 13px }
   .folder:nth-child(2) { --lift: -20px }
   .folder.empty { --lift: 10px }
-  .folder.open:not(.empty) { --lift: 142px }
+  .folder.open:not(.empty) { --lift: 164px }
   .empty:not(.open) .coming { right: 0; transform: translateY(0); font-size: 12px }
   .folder.open .sheet {
-    --scale: .48;
-    --x: min(21vw, 93px);
-    --y: -109px;
+    --scale: .45;
+    --x: min(23vw, 96px);
+    --y: -112px;
   }
-  .folder.open .sheet:nth-child(even) { --x: max(-21vw, -93px) }
-  .folder.open .sheet:nth-child(-n+3) { --y: -295px }
-  .folder.open .sheet:nth-child(5) { --y: -109px }
+  .folder.open .sheet:nth-child(even) { --x: max(-23vw, -96px) }
+  .folder.open .sheet:nth-child(-n+3) { --y: -306px }
+  .folder.open .sheet:nth-child(5) { --y: -112px }
   .folder.open:nth-child(2) .sheet { --y: -205px }
   .folder.open .sheet.focused { transform: translateY(-156px) scale(1) }
   .folders .fold { top: -36px }

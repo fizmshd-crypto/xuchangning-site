@@ -4,6 +4,7 @@ export const experiences = [
     zh: {
       title: '杭州禧又婚恋 · 编导',
       headline: '月均引流 100+ 客资 · 单条爆款 4 万+播放 / 引流 800+',
+      cardLines: ['月均引流 100+ 客资', '单条 4 万+ 播放引流 800+'],
       tags: ['IP 调优', '合规风控'],
       description: '接手高频违规且出镜生硬的本地婚恋账号，重构口播表达方法与现场合规流程，实现访谈零违规稳定跑量，辅助单月成交约 12 万元。',
       work: [
@@ -19,6 +20,7 @@ export const experiences = [
     en: {
       title: 'Hangzhou Xiyou · Writer & Director',
       headline: '100+ leads a month · 40K+ views and 800+ leads from one video',
+      cardLines: ['100+ leads a month', '40K+ views, 800+ leads from 1 video'],
       tags: ['On-camera coaching', 'Compliance'],
       description: 'I coached a local matchmaking host and rebuilt the review process. Interviews regained reach with no violations, helping close about ¥120,000 in sales in a month.',
       work: [
@@ -59,6 +61,7 @@ export const experiences = [
     zh: {
       title: '杭州嘎嘎好玩 · 短视频运营',
       headline: '单篇小红书 20 万浏览 · 助力近百家 B 端入驻',
+      cardLines: ['单篇小红书 20 万浏览', '助力近百家 B 端入驻'],
       tags: ['AI 工作流', 'B+C 活动导流'],
       description: '统筹 3 个矩阵账号与创始人 IP，跑通周一至周日 AI 辅助内容流水线，依托杭州阿里中心园区区位与影响力，打通线上爆款到大型线下活动转化。',
       work: [
@@ -71,6 +74,7 @@ export const experiences = [
     en: {
       title: 'Hangzhou GaGa · Short Video Producer',
       headline: '200K views on one RedNote post · Nearly 100 brand partners',
+      cardLines: ['200K views on one post', 'Nearly 100 brand partners'],
       tags: ['AI workflow', 'Event marketing'],
       description: 'I ran three accounts, including the founder’s channel. A weekly AI-assisted production schedule helped turn local interest into turnout at Hangzhou’s Alibaba Center.',
       work: [
@@ -128,6 +132,7 @@ export const experiences = [
     zh: {
       title: '杭州蒙迪 · 小红书运营',
       headline: '统筹 13 个账号涨粉近 5 万 · 单月最高变现 60 万',
+      cardLines: ['统筹 13 个账号涨粉近 5 万', '单月最高变现 60 万'],
       tags: ['多号矩阵 SOP', '内容反向 BD'],
       description: '从零理顺跨文创、跨境旅游、家居多赛道 13 个代运营账号，单周稳定 20+ 篇产出，并靠攻略内容反向打动博物馆官方拿下官号运营合作。',
       work: [
@@ -144,6 +149,7 @@ export const experiences = [
     en: {
       title: 'Hangzhou Mengdi · RedNote Manager',
       headline: 'Nearly 50K new followers across 13 accounts · ¥600K in a month',
+      cardLines: ['50K+ growth across 13 accounts', '¥600K peak monthly revenue'],
       tags: ['Multi-account planning', 'Client acquisition'],
       description: 'I organized publishing for 13 accounts across culture, travel and home design. We released 20+ posts a week, and an exhibition guide won us a museum account.',
       work: [
@@ -215,6 +221,7 @@ export const experiences = [
     zh: {
       title: '北京点途 · 短视频运营',
       headline: '财税 IP 6 个月起号 15 万粉 · 支撑月最高百万变现',
+      cardLines: ['财税 IP 6 个月起号 15 万粉', '支撑月最高百万变现'],
       tags: ['0-1 起号', '高客单转化'],
       description: '机械专业跨行操盘财税垂直 IP，将枯燥专业条款翻译为老板真实痛点，打通短视频引流、直播间连麦与线下高客单全案转化闭环。',
       work: [
@@ -231,6 +238,7 @@ export const experiences = [
     en: {
       title: 'Beijing Diantu · Short Video Producer',
       headline: '150K followers in six months · Up to ¥1M in monthly sales',
+      cardLines: ['150K followers in 6 months', 'Up to ¥1M monthly sales'],
       tags: ['Account launch', 'High-value sales'],
       description: 'Coming from engineering, I turned technical tax rules into business owners’ questions and connected short videos and live Q&As to in-person advisory sales.',
       work: [

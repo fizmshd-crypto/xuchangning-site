@@ -29,7 +29,7 @@
   width: 96px;
   animation: spin-slow 24s linear infinite;
 }
-@keyframes spin-slow { to { transform: rotate(360deg) } }
+@keyframes spin-slow { to { transform: rotate(-360deg) } }
 .scene {
   position: relative;
   isolation: isolate;

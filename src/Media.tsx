@@ -60,6 +60,9 @@ function Folder({ index, lang, sheets, open, toggle }: {
         onClick={e => {
           if (active && !(e.target as Element).closest('button, a, dialog')) focus(undefined)
         }}
+        onPointerEnter={e => {
+          if (open && !active && e.pointerType === 'mouse') focus(i)
+        }}
         onPointerMove={e => {
           if (open && !active && e.pointerType === 'mouse' && (e.movementX || e.movementY)) focus(i)
         }}

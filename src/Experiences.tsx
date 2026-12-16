@@ -5,11 +5,23 @@ import { copy, type Lang } from './data/site'
 import { ImageArrows, Modal, ZoomImage } from './Gallery'
 import './experience.css'
 
+function splitCaption(text: string): [string, string?] {
+  const bracket = text.match(/^(.*?)（([^）]+)）$/)
+  if (bracket) return [bracket[1].trim(), bracket[2].trim()]
+  const parts = text.split(' · ')
+  const metricIndex = parts.findIndex((p, i) => i > 0 && /\d/.test(p))
+  if (metricIndex > 0) {
+    return [parts.slice(0, metricIndex).join(' · '), parts.slice(metricIndex).join(' · ')]
+  }
+  return [text]
+}
+
 function CaseStudy({ job, lang, close }: { job: Experience; lang: Lang; close: () => void }) {
   const t = copy[lang]
   const content = job[lang]
   const { gallery, stats } = job
   const [index, setIndex] = useState(0)
+  const [captionTitle, captionMetrics] = splitCaption(gallery[index][lang])
   const move = gallery.length > 1
     ? (step: number) => setIndex(i => (i + step + gallery.length) % gallery.length)
     : undefined
@@ -21,7 +33,10 @@ function CaseStudy({ job, lang, close }: { job: Experience; lang: Lang; close: (
           <ZoomImage image={gallery[index]} lang={lang} move={move} />
           {move && <ImageArrows lang={lang} move={move} />}
         </div>
-        <p className="caption" aria-live="polite">{gallery[index][lang]}</p>
+        <div className="caption" aria-live="polite">
+          <span>{captionTitle}</span>
+          {captionMetrics && <span className="caption-metrics">{captionMetrics}</span>}
+        </div>
         {stats ? <>
           <div className="grid grid-cols-3 gap-2">
             {stats[lang].map(stat => <strong key={stat}>{stat}</strong>)}
@@ -180,9 +195,13 @@ export function Experiences({ lang }: { lang: Lang }) {
             motion.modal = true
             select(job)
           }}>
-            <span className="tag">{job.date}</span>
-            <span className="job-meta">{content.title}</span>
-            <strong>{content.headline}</strong>
+            <span className="tag job-date">{job.date}</span>
+            <div className="job-body">
+              <span className="job-meta">{content.title}</span>
+              <strong className="job-headline">
+                {content.cardLines.map(line => <span key={line}>{line}</span>)}
+              </strong>
+            </div>
             <span className="pill dark">{t.expand}<ArrowRight /></span>
           </button>
         })}

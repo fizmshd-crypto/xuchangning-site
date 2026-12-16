@@ -1,6 +1,6 @@
 #experience { padding-bottom: 0 }
 .carousel {
-  --card: clamp(270px, 23vw, 306px);
+  --card: clamp(282px, 24vw, 316px);
   position: relative;
   max-width: 1440px;
   margin: 16px auto 0;
@@ -22,34 +22,51 @@
   cursor: inherit;
   width: var(--card);
   aspect-ratio: 3 / 4;
-  padding: calc(var(--card) * .10) calc(var(--card) * .09);
+  padding: clamp(28px, 3vw, 36px) clamp(20px, 2.2vw, 28px);
   background: white;
   border: 1px solid #1414140d;
   border-radius: 24px;
   box-shadow: 0 2px 4px #29211308, 0 18px 35px -15px #41392924, 0 34px 18px -32px #40332133;
   display: flex;
   flex-direction: column;
-  align-items: start;
-  text-align: left;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
   will-change: transform, opacity;
 }
 .job:not(:first-child) { opacity: 0 }
+.job-date {
+  font-size: 13.5px;
+  padding: 6px 14px;
+}
+.job-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
 .job-meta {
   color: #55534e;
   font-size: 15px;
   font-weight: 500;
-  margin-block: auto 16px;
   text-wrap: balance;
 }
-.job > strong {
+.job-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   font-weight: 600;
-  font-size: clamp(20px, 1.65vw, 23px);
-  line-height: 1.5;
-  letter-spacing: -.02em;
+  font-size: clamp(18px, 1.42vw, 20.5px);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  color: var(--ink);
   word-break: keep-all;
-  text-wrap: balance;
 }
-.job .pill { margin-top: auto }
+.job-headline span { text-wrap: balance }
+:lang(en) .job-headline { font-size: clamp(16px, 1.25vw, 18.5px); line-height: 1.4 }
+.job .pill { margin-top: 0 }
 .carousel > .round {
   position: absolute;
   top: calc(50% - 23px);
@@ -63,12 +80,14 @@
 .carousel > :first-child { left: 4% }
 .carousel > :last-child { right: 4% }
 @media (max-width: 767px) {
-  .carousel { --card: clamp(226px, 68vw, 280px) }
+  .carousel { --card: clamp(244px, 72vw, 286px) }
   .track { padding: 32px 0 44px }
-  .job { border-radius: 20px }
-  .job-meta { font-size: 14px; margin-bottom: 12px }
-  .job > strong { font-size: clamp(18px, 5vw, 21px) }
-  .job .pill { min-height: 38px; padding-inline: 15px }
+  .job { border-radius: 20px; padding: 26px 18px }
+  .job-date { font-size: 12.5px; padding: 5px 12px }
+  .job-body { gap: 14px }
+  .job-meta { font-size: 14px }
+  .job-headline { font-size: clamp(16.5px, 4.4vw, 19px); gap: 6px }
+  .job .pill { min-height: 38px; padding-inline: 16px }
   .carousel > .round { width: 38px; height: 38px; top: calc(50% - 25px) }
   .carousel > :first-child { left: 2% }
   .carousel > :last-child { right: 2% }
@@ -99,7 +118,24 @@ dialog::backdrop { background: #14141473; backdrop-filter: blur(8px) }
 .slides { position: relative; width: 100%; flex: 1; min-height: 180px }
 .slides .thumbnail { position: absolute; inset: 0; width: fit-content; max-width: 75%; margin: auto }
 .slides img { width: auto; height: 100%; object-fit: contain; border-radius: 10px }
-.caption { font-size: 13px; padding: 6px 14px; border-radius: 18px; background: #fff }
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: #fff;
+  max-width: 92%;
+}
+.caption-metrics {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--secondary);
+  white-space: nowrap;
+}
 .gallery strong { padding: 14px 8px; font-size: 14px; border-radius: 14px; background: white }
 .gallery small { font-size: 12px; color: var(--secondary) }
 .dot { display: grid; width: 22px; height: 26px; place-items: center }
