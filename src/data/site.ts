@@ -2,7 +2,7 @@ export type Lang = 'zh' | 'en'
 export const languages = { zh: '中', en: 'EN' }
 export const copyright = '© 2026'
 export const motto = '学道学做人 · 修道修本心'
-export const email = 'hello@yourdomain.com'
+export const email = 'hello@xuchangning.com'
 export const wechat = 'mjk030403'
 export const xhs = 'https://xhslink.com/o/1KbqGvozqnS'
 export const portrait = '/images/hero/portrait.webp'
@@ -67,7 +67,7 @@ export const copy = {
       '「AI + 个人 IP」工作流与自媒体同行交流',
     ],
     active: '持续更新', planned: '筹备中', soon: '即将上线', wechat: '微信',
-    copy: '复制微信号', copied: '已复制 ✓', failed: '请长按或选中微信号复制', emailNote: '专属域名邮箱配置中',
+    copy: '复制微信号', copied: '已复制 ✓', failed: '请长按或选中微信号复制', emailNote: '点击即可发送合作邮件',
   },
   en: {
     name: 'Xu Changning', menu: 'Navigation', contact: 'Contact', back: 'Back home',
@@ -99,6 +99,6 @@ export const copy = {
       'Trading notes on AI, personal branding and independent publishing',
     ],
     active: 'Active', planned: 'In preparation', soon: 'Coming soon', wechat: 'WeChat',
-    copy: 'Copy WeChat ID', copied: 'Copied ✓', failed: 'Select the ID to copy it manually', emailNote: 'Custom domain email coming soon',
+    copy: 'Copy WeChat ID', copied: 'Copied ✓', failed: 'Select the ID to copy it manually', emailNote: 'Click to send a message',
   },
 }
