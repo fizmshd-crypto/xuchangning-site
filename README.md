@@ -50,7 +50,6 @@ npm run build
 ├── .github/readme-assets/   # GitHub 首页展示用纯 SVG 资产（不影响前端构建）
 ├── docs/                    # 产品需求、视觉规范与脱敏素材清单
 ├── public/
-│   ├── _redirects           # Cloudflare Pages SPA 路由重写规则
 │   └── images/              # 经脱敏重命名与压缩的 WebP 线上图片
 └── src/
     ├── data/                # 中英文结构化内容数据源（site / experiences / articles）

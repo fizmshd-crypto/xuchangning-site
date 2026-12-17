@@ -40,7 +40,7 @@
 4. **个人自媒体 + 独立子页 `/articles`**：
    - 左侧 1:1 复刻 React Bits `Folder` 互动文件夹组件（低饱和暖米/暖灰配色，对应公众号与小红书）。
    - 右侧大序号极简列表展示 4 篇公众号精选文章（底部按钮进入 `/articles` 双列可筛选文章库子页）+ 小红书定位与爆款封面灯箱。
-   - Cloudflare Pages 兼容：在 `public/_redirects` 写入 `/* /index.html 200`，保证 `/articles` 直接刷新不 404。
+   - Cloudflare Workers 静态托管兼容：已由平台侧 `"not_found_handling": "single-page-application"` 自动处理 SPA 路由，**不要**再创建 `public/_redirects` 的 `/* /index.html 200` 规则（会触发循环重定向报错）。
 
 ---
 
