@@ -1,15 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, ChartNoAxesCombined, Clapperboard, Layers, PenLine, Workflow } from 'lucide-react'
-import { copy, motto, portrait, skills, type Lang } from './data/site'
+import { ArrowRight } from 'lucide-react'
+import { copy, motto, orbitCards, portrait, type Lang } from './data/site'
+import { OrbitIcon } from './OrbitIcon'
 import './hero.css'
 
-const icons = [Layers, ChartNoAxesCombined, PenLine, Workflow, Clapperboard]
-// Each pair is the starting longitude and height band on the cylinder.
-const slots = [
-  [-25, 0], [-10, 1], [45, 1], [138, 0], [-132, 2],
-  [-49, 2], [37, 2], [60, 0], [-105, 0], [-115, 1], [171, 1],
-]
-const prints = ['ridge', 'moon', 'paper', 'arcade', 'dunes', 'shutters']
+// Keep every label readable when the orbit is stationary.
+const stillDesktop = [[0, 86], [28, 75], [34.5, 51], [32, 27], [-32, 27], [-34.5, 51], [-28, 75]]
+const stillMobile = [[-16, 91], [16, 90], [30, 75], [25, 60], [-25, 61], [-30, 76]]
 
 function Seal() {
   return <svg className="seal" viewBox="0 0 100 100" role="img" aria-label={motto}>
@@ -25,36 +22,50 @@ function Orbit({ lang }: { lang: Lang }) {
   const orbit = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const root = orbit.current!
-    const cards = Array.from(root.children) as HTMLElement[]
+    const cards = root.querySelectorAll<HTMLElement>('.satellite')
     const desktop = matchMedia('(min-width: 768px)')
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0, last = 0, phase = 0, speed = 1, visible = false
     function draw(time: number) {
       const delta = Math.min(time - last, 50)
       last = time
-      const hovering = root.matches(':hover')
+      const wide = desktop.matches
+      const count = wide ? cards.length : cards.length - 1
+      const hovering = wide && root.matches(':hover')
       speed += ((hovering ? 0.08 : 1) - speed) * delta / 220
-      phase = reduce.matches ? 0 : phase + delta * speed * 2 * Math.PI / 29800
-      cards.forEach((card, i) => {
-        const [longitude, band] = slots[i]
-        const angle = phase + longitude * Math.PI / 180
+      phase += delta * speed * 2 * Math.PI / 29800
+      for (let i = 0; i < count; i++) {
+        const card = cards[i]
+        if (reduce.matches) {
+          const [x, y] = (wide ? stillDesktop : stillMobile)[i]
+          card.classList.remove('distant')
+          card.style.zIndex = '21'
+          card.style.opacity = '1'
+          card.style.transform = `translate(-50%, -50%) translate(${x}cqw, ${y}cqh) rotate(${x / 8}deg)`
+          continue
+        }
+        const angle = phase + i * 2 * Math.PI / count
         const x = Math.sin(angle), depth = Math.cos(angle)
-        const y = [14, 41, 67][band] + depth * [-4, 11, 12][band] + x * 3
-        const z = depth * 13
-        const radius = 33 / (1 - z / 95)
-        const layer = String(20 + Math.round(depth * 10))
+        // Lift the outer edges only. Both center crossings stay below the chin.
+        const front = depth >= 0
+        const lift = x ** 10
+        const center = 70 + 16 * Math.max(0, depth)
+        const y = wide ? center * (1 - lift) + (44 + 55 * depth) * lift : 74 + 15 * depth
+        const z = depth * (wide ? 13 : 8)
+        const radius = (wide ? 38.5 : 34) / (1 - z / 95)
+        const layer = String((front ? 21 : 19) + Math.round(depth * 9))
         if (card.style.zIndex !== layer) card.style.zIndex = layer
-        card.style.opacity = String(0.84 + depth * 0.16)
+        card.classList.toggle('distant', depth < -.28)
+        card.style.opacity = String(1 + Math.min(0, depth) * .28)
         card.style.transform = `translate(-50%, -50%) translate(${x * radius}cqw, ${y}cqh)
           perspective(95cqw) translateZ(${z}cqw)
-          rotateY(${x * 61}deg) rotateZ(${x * 10}deg) rotateX(${depth * 5}deg)`
-      })
+          rotateY(${x * (wide ? 52 : 41)}deg) rotateZ(${x * 6}deg) rotateX(${depth * 5}deg)`
+      }
       if (!reduce.matches) frame = requestAnimationFrame(draw)
     }
     function update() {
       cancelAnimationFrame(frame)
-      if (!desktop.matches) cards.forEach(card => card.removeAttribute('style'))
-      else if (visible) {
+      if (visible) {
         last = performance.now()
         draw(last)
       }
@@ -75,13 +86,15 @@ function Orbit({ lang }: { lang: Lang }) {
   }, [])
 
   return <div className="orbit" ref={orbit}>
-    {skills.map((skill, i) => {
-      const Icon = icons[i]
-      return <div key={skill.en} className="glass">
-        <span><Icon size={18} strokeWidth={1.8} /></span>{skill[lang]}
+    <img className="portrait" src={portrait} alt={copy[lang].name} width="1024" height="1024" />
+    {orbitCards.map(card => <div className="satellite" key={card.icon}>
+      <div className="glass">
+        <OrbitIcon name={card.icon} />
+        {'value' in card
+          ? <span className="metric"><strong>{card.value[lang]}</strong>{card[lang]}</span>
+          : <span>{card[lang]}<small>{card.subtitle[lang]}</small></span>}
       </div>
-    })}
-    {prints.map(print => <i aria-hidden="true" key={print} className={'glass art ' + print} />)}
+    </div>)}
   </div>
 }
 
@@ -98,13 +111,6 @@ export function Hero({ lang }: { lang: Lang }) {
       </div>
     </div>
     <div className="scene">
-      <img className="portrait" src={portrait} alt={t.name} width="1024" height="1024" />
-      <svg aria-hidden="true" className="absolute size-0">
-        <filter id="grain">
-          <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-      </svg>
       <Orbit lang={lang} />
     </div>
   </>

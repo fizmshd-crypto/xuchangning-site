@@ -20,13 +20,15 @@ export const navigation = [
   { id: 'about', zh: '关于我', en: 'About' },
 ]
 
-export const skills = [
-  { zh: '账号操盘', en: 'Account Ops' },
-  { zh: '内容增长', en: 'Content Growth' },
-  { zh: '深度写作', en: 'Deep Writing' },
-  { zh: 'AI 工作流', en: 'AI Workflow' },
-  { zh: 'AI 自媒体', en: 'AI Creator' },
-]
+export const orbitCards = [
+  { icon: 'trend', zh: '累计涨粉', en: 'Followers', value: { zh: '5万+', en: '50K+' } },
+  { icon: 'workflow', zh: 'AI 工作流', en: 'AI Workflow', subtitle: { zh: '提效内容生产', en: 'Faster content ops' } },
+  { icon: 'pen', zh: '深度写作', en: 'Deep Writing', subtitle: { zh: '长期公开表达', en: 'Writing in public' } },
+  { icon: 'film', zh: 'AI 自媒体', en: 'AI Creator', subtitle: { zh: '探索 AI + IP', en: 'Building AI + IP' } },
+  { icon: 'growth', zh: '内容增长', en: 'Content Growth', subtitle: { zh: '流量与变现闭环', en: 'Traffic to revenue' } },
+  { icon: 'layers', zh: '账号操盘', en: 'Account Ops', subtitle: { zh: '0-1 矩阵增长', en: '0–1 matrix growth' } },
+  { icon: 'star', zh: '单月变现', en: 'Peak/mo', value: { zh: '60万', en: '¥600K' } },
+] as const
 
 export const platforms = [
   { zh: '微信公众号', en: 'WeChat', href: '/articles', status: 'active' },

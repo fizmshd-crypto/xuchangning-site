@@ -3,7 +3,7 @@ export const experiences = [
     date: '2026.08 — 2026.10',
     zh: {
       title: '杭州禧又婚恋 · 编导',
-      headline: '月均引流 100+ 客资 · 单条爆款 4 万+播放 / 引流 800+',
+      kpis: [['100+', '月均客资引流'], ['4万+', '单条爆款播放'], ['12万', '单月辅助成交']],
       cardLines: ['月均引流 100+ 客资', '单条 4 万+ 播放引流 800+'],
       tags: ['IP 调优', '合规风控'],
       description: '接手高频违规且出镜生硬的本地婚恋账号，重构口播表达方法与现场合规流程，实现访谈零违规稳定跑量，辅助单月成交约 12 万元。',
@@ -19,7 +19,7 @@ export const experiences = [
     },
     en: {
       title: 'Hangzhou Xiyou · Writer & Director',
-      headline: '100+ leads a month · 40K+ views and 800+ leads from one video',
+      kpis: [['100+', 'Avg. leads/month'], ['40K+', 'Views on one video'], ['¥120K', 'Monthly sales assisted']],
       cardLines: ['100+ leads a month', '40K+ views, 800+ leads from 1 video'],
       tags: ['On-camera coaching', 'Compliance'],
       description: 'I coached a local matchmaking host and rebuilt the review process. Interviews regained reach with no violations, helping close about ¥120,000 in sales in a month.',
@@ -36,6 +36,7 @@ export const experiences = [
     gallery: [
       {
         src: '/images/work/xiyou/pengfei-2694.webp',
+        videoFrame: true,
         zh: '创始人访谈 · 抖音点赞 2694 · 转发 652',
         en: 'Founder interview · 2,694 likes · 652 shares'
       },
@@ -60,8 +61,8 @@ export const experiences = [
     date: '2025.12 — 2026.07',
     zh: {
       title: '杭州嘎嘎好玩 · 短视频运营',
-      headline: '单篇小红书 20 万浏览 · 助力近百家 B 端入驻',
-      cardLines: ['单篇小红书 20 万浏览', '助力近百家 B 端入驻'],
+      kpis: [['20万+', '单篇爆款浏览'], ['100家', '协助入驻 B 端'], ['600+', '单场线下活动人数']],
+      cardLines: ['单篇小红书 20 万浏览', '协助 100 家 B 端入驻'],
       tags: ['AI 工作流', 'B+C 活动导流'],
       description: '统筹 3 个矩阵账号与创始人 IP，跑通周一至周日 AI 辅助内容流水线，依托杭州阿里中心园区区位与影响力，打通线上爆款到大型线下活动转化。',
       work: [
@@ -69,12 +70,12 @@ export const experiences = [
         ['踩中本地节点的泛流量打法', '刚接手账号即抓住年末跨年节点，切中杭州本地人在“西湖太挤”与“灵隐祈福”间的出行纠结，整合本地经验与过往热门方向，输出排版清晰、信息详实的杭州跨年合集。'],
         ['B+C 双边杠杆撬动线下活动', '活动落地杭州阿里中心园区，依托大厂园区的区位与阿里品牌名气优势，不局限于传统电话硬推；先用爆款笔记精准吸引杭州亲子与年轻单身受众，凭线上声量吸引大牌 B 端商家报名入驻，再以品牌福利和现场互动游戏反哺 C 端宣发，跑通三方共赢链路。']
       ],
-      results: ['打造单篇浏览量破 **20 万** 的小红书爆款笔记（代表截图展示 15W+ 阶段数据：赞 1534 / 藏 852）及视频号单条 753 赞、451 转发的高互动作品。', '协助促成近 **100 家 B 端品牌方** 入驻合作，成功为 **3 场单场超 600 人** 的线下大型活动导入精准线上客流。']
+      results: ['打造单篇浏览量破 **20 万** 的小红书爆款笔记（代表截图展示 15W+ 阶段数据：赞 1534 / 藏 852）及视频号单条 753 赞、451 转发的高互动作品。', '协助促成 **100 家 B 端品牌方** 入驻合作，成功为 **3 场单场超 600 人** 的线下大型活动导入精准线上客流。']
     },
     en: {
       title: 'Hangzhou GaGa · Short Video Producer',
-      headline: '200K views on one RedNote post · Nearly 100 brand partners',
-      cardLines: ['200K views on one post', 'Nearly 100 brand partners'],
+      kpis: [['200K+', 'Views on one post'], ['100', 'Brands onboarded'], ['600+', 'Guests per event']],
+      cardLines: ['200K views on one post', '100 brand partners'],
       tags: ['AI workflow', 'Event marketing'],
       description: 'I ran three accounts, including the founder’s channel. A weekly AI-assisted production schedule helped turn local interest into turnout at Hangzhou’s Alibaba Center.',
       work: [
@@ -82,7 +83,7 @@ export const experiences = [
         ['Answering a local question', 'When I took over, people were already weighing New Year’s Eve crowds at West Lake against a trip to Lingyin Temple. I combined local knowledge with past search interest to write a practical guide to celebrating in Hangzhou.'],
         ['Bringing brands and visitors together', 'The Alibaba Center campus gave us a recognizable venue. Popular posts reached local families and young singles. Their interest helped bring in brands, whose offers and games gave visitors more reasons to attend.']
       ],
-      results: ['One RedNote guide passed **200K views**. The earlier screenshot shows 150K+ views, 1,534 likes and 852 saves. A WeChat Channels video drew 753 likes and 451 shares.', 'Helped sign up **nearly 100 brands** and brought visitors to **three events with over 600 attendees each**.']
+      results: ['One RedNote guide passed **200K views**. The earlier screenshot shows 150K+ views, 1,534 likes and 852 saves. A WeChat Channels video drew 753 likes and 451 shares.', 'Helped sign up **100 brands** and brought visitors to **three events with over 600 attendees each**.']
     },
     gallery: [
       {
@@ -92,8 +93,8 @@ export const experiences = [
       },
       {
         src: '/images/work/gaga/club-profile.webp',
-        zh: 'GaGa好玩俱乐部 · 小红书账号主页',
-        en: 'GaGa Club · RedNote profile'
+        zh: 'GaGa好玩俱乐部 · 小红书账号主页（粉丝 697 · 获赞与收藏 5937）',
+        en: 'GaGa Club · RedNote profile · 697 followers · 5,937 likes and saves'
       },
       {
         src: '/images/work/gaga/club-378-205.webp',
@@ -117,8 +118,8 @@ export const experiences = [
       },
       {
         src: '/images/work/gaga/diary-profile.webp',
-        zh: 'GaGa好玩牛马日记 · 职场矩阵账号主页',
-        en: 'GaGa Office Diaries · Profile'
+        zh: 'GaGa好玩牛马日记 · 职场矩阵账号主页（粉丝 215 · 获赞与收藏 652）',
+        en: 'GaGa Office Diaries · Profile · 215 followers · 652 likes and saves'
       },
       {
         src: '/images/work/gaga/diary-103.webp',
@@ -131,8 +132,8 @@ export const experiences = [
     date: '2025.02 — 2025.10',
     zh: {
       title: '杭州蒙迪 · 小红书运营',
-      headline: '统筹 13 个账号涨粉近 5 万 · 单月最高变现 60 万',
-      cardLines: ['统筹 13 个账号涨粉近 5 万', '单月最高变现 60 万'],
+      kpis: [['13+', '统筹矩阵账号'], ['5万+', '累计涨粉'], ['60万', '单月最高变现']],
+      cardLines: ['统筹 13 个账号涨粉 5 万+', '单月最高变现 60 万'],
       tags: ['多号矩阵 SOP', '内容反向 BD'],
       description: '从零理顺跨文创、跨境旅游、家居多赛道 13 个代运营账号，单周稳定 20+ 篇产出，并靠攻略内容反向打动博物馆官方拿下官号运营合作。',
       work: [
@@ -141,14 +142,14 @@ export const experiences = [
         ['用内容反向成交博物馆 B 端官方', '在负责博物馆合作文创店账号期间，主动围绕「龙吟九州·中国恐龙大展」策划观展攻略，短时间收获 200+ 点赞与大量评论私信问询；博物馆官方团队看到内容后主动找上门委托代运营官方账号，接手官号后顺势跑出爆款，带动线下参观客流并反哺文创店营收。']
       ],
       results: [
-        '累计涨粉近 **5 万**，累计向私域引流超 **6000 人**，单月最高实现私域变现 **60 万元**。',
+        '累计涨粉 **5 万+**，累计向私域引流超 **6000 人**，单月最高实现私域变现 **60 万元**。',
         '单周稳定产出 **20+ 篇** 笔记，跑出 **5 篇点赞破千**（单篇最高赞 4139 / 藏 5930）、**10+ 篇点赞破百** 的爆款内容；猪丽耶 半年涨粉 60% 突破 2 万粉，上海/天津本地号双双破万粉。',
         '凭借内容实力促成「龙吟九州」官方合作，实现 C 端种草与 B 端业务双赢。'
       ]
     },
     en: {
       title: 'Hangzhou Mengdi · RedNote Manager',
-      headline: 'Nearly 50K new followers across 13 accounts · ¥600K in a month',
+      kpis: [['13+', 'Accounts managed'], ['50K+', 'New followers'], ['¥600K', 'Peak monthly sales']],
       cardLines: ['50K+ growth across 13 accounts', '¥600K peak monthly revenue'],
       tags: ['Multi-account planning', 'Client acquisition'],
       description: 'I organized publishing for 13 accounts across culture, travel and home design. We released 20+ posts a week, and an exhibition guide won us a museum account.',
@@ -158,7 +159,7 @@ export const experiences = [
         ['Winning a museum client with a guide', 'While managing a museum gift shop account, I wrote a guide to the Longyin Jiuzhou dinosaur exhibition. It quickly drew over 200 likes and numerous questions. The museum approached us to manage its official account. Popular posts there helped bring visitors into both the exhibition and the shop.']
       ],
       results: [
-        'Gained **nearly 50K followers** and moved over **6,000 people** into direct customer channels. Monthly sales peaked at **¥600,000**.',
+        'Gained **50K+ followers** and moved over **6,000 people** into direct customer channels. Monthly sales peaked at **¥600,000**.',
         'Published **20+ posts a week**. Five earned over **1,000 likes** and more than ten passed 100. The top post had 4,139 likes and 5,930 saves. Zhuliye grew 60% in six months to over 20K followers. Shanghai and Tianjin each passed 10K.',
         'The exhibition guide led to an **official partnership** with Longyin Jiuzhou while driving visitor interest.'
       ]
@@ -171,13 +172,13 @@ export const experiences = [
       },
       {
         src: '/images/work/mengdi/zhuliye-profile.webp',
-        zh: '猪丽耶返点 · 跨境高客单主账号主页',
-        en: 'Zhuliye Rebates · Profile'
+        zh: '猪丽耶返点 · 跨境高客单主账号主页（粉丝 5.3 万 · 获赞与收藏 20.4 万）',
+        en: 'Zhuliye Rebates · Profile · 53K followers · 204K likes and saves'
       },
       {
         src: '/images/work/mengdi/anji-profile.webp',
-        zh: '贝林自然世界·安吉 · 文旅账号主页',
-        en: 'Anji Nature World · Profile'
+        zh: '贝林自然世界·安吉 · 文旅账号主页（粉丝 6431 · 获赞与收藏 2.1 万）',
+        en: 'Anji Nature World · Profile · 6,431 followers · 21K likes and saves'
       },
       {
         src: '/images/work/mengdi/anji-2528.webp',
@@ -191,8 +192,8 @@ export const experiences = [
       },
       {
         src: '/images/work/mengdi/jiaman-profile.webp',
-        zh: '嘉蔓家居 · 家居赛道账号主页',
-        en: 'Jiaman Home · Profile'
+        zh: '嘉蔓家居 · 家居赛道账号主页（粉丝 4496 · 获赞与收藏 9168）',
+        en: 'Jiaman Home · Profile · 4,496 followers · 9,168 likes and saves'
       },
       {
         src: '/images/work/mengdi/jiaman-1773.webp',
@@ -220,7 +221,7 @@ export const experiences = [
     date: '2024.03 — 2024.12',
     zh: {
       title: '北京点途 · 短视频运营',
-      headline: '财税 IP 6 个月起号 15 万粉 · 支撑月最高百万变现',
+      kpis: [['15万', '6个月起号涨粉'], ['50万+', '3条爆款播放'], ['100万', '单月最高变现']],
       cardLines: ['财税 IP 6 个月起号 15 万粉', '支撑月最高百万变现'],
       tags: ['0-1 起号', '高客单转化'],
       description: '机械专业跨行操盘财税垂直 IP，将枯燥专业条款翻译为老板真实痛点，打通短视频引流、直播间连麦与线下高客单全案转化闭环。',
@@ -237,7 +238,7 @@ export const experiences = [
     },
     en: {
       title: 'Beijing Diantu · Short Video Producer',
-      headline: '150K followers in six months · Up to ¥1M in monthly sales',
+      kpis: [['150K', 'Followers in 6 months'], ['500K+', 'Views each on 3 videos'], ['¥1M', 'Peak monthly sales']],
       cardLines: ['150K followers in 6 months', 'Up to ¥1M monthly sales'],
       tags: ['Account launch', 'High-value sales'],
       description: 'Coming from engineering, I turned technical tax rules into business owners’ questions and connected short videos and live Q&As to in-person advisory sales.',
@@ -258,19 +259,7 @@ export const experiences = [
         zh: '财税垂直 IP「张舒甯企业管理」主页 · 22.4 万粉丝',
         en: 'Business and tax advisory · 224K followers'
       }
-    ],
-    stats: {
-      zh: [
-        '6个月 0→15万粉',
-        '3条 50万+爆款',
-        '单月最高 100万变现'
-      ],
-      en: [
-        '0→150K in 6 months',
-        '3 videos over 500K',
-        '¥1M peak month'
-      ]
-    }
+    ]
   }
 ]
 

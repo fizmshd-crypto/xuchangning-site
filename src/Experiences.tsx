@@ -19,9 +19,10 @@ function splitCaption(text: string): [string, string?] {
 function CaseStudy({ job, lang, close }: { job: Experience; lang: Lang; close: () => void }) {
   const t = copy[lang]
   const content = job[lang]
-  const { gallery, stats } = job
+  const { gallery } = job
   const [index, setIndex] = useState(0)
-  const [captionTitle, captionMetrics] = splitCaption(gallery[index][lang])
+  const image = gallery[index]
+  const [captionTitle, captionMetrics] = splitCaption(image[lang])
   const move = gallery.length > 1
     ? (step: number) => setIndex(i => (i + step + gallery.length) % gallery.length)
     : undefined
@@ -29,28 +30,28 @@ function CaseStudy({ job, lang, close }: { job: Experience; lang: Lang; close: (
   return <Modal lang={lang} close={close} label={content.title} move={move}>
     <div className="case-layout">
       <div className="gallery">
-        <div className="slides">
-          <ZoomImage image={gallery[index]} lang={lang} move={move} />
+        <div className={'videoFrame' in image ? 'slides video-frame' : 'slides'}>
+          <ZoomImage image={image} lang={lang} move={move} />
           {move && <ImageArrows lang={lang} move={move} />}
         </div>
         <div className="caption" aria-live="polite">
           <span>{captionTitle}</span>
           {captionMetrics && <span className="caption-metrics">{captionMetrics}</span>}
         </div>
-        {stats ? <>
-          <div className="grid grid-cols-3 gap-2">
-            {stats[lang].map(stat => <strong key={stat}>{stat}</strong>)}
-          </div>
-          <small>{t.note}</small>
-        </> : <div className="flex flex-wrap justify-center">
+        {move ? <div className="flex flex-wrap justify-center">
           {gallery.map((pic, i) => <button key={pic.src} className="dot" aria-current={index === i}
             aria-label={pic[lang]} onClick={() => setIndex(i)} />)}
-        </div>}
+        </div> : <small>{t.note}</small>}
       </div>
       <article className="review">
-        <span className="tag">{job.date}</span>
+        <span className="case-date">{job.date}</span>
         <h3>{content.title}</h3>
-        <strong className="highlight">{content.headline}</strong>
+        <dl className="kpis">
+          {content.kpis.map(([value, label]) => <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>)}
+        </dl>
         <div className="my-4 flex flex-wrap gap-2">
           {content.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
         </div>

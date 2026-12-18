@@ -124,6 +124,7 @@ footer {
   :lang(en) nav { left: 47% }
 }
 @media (max-width: 767px) {
+  main { overflow-x: clip }
   h2 { font-size: 26px }
   .block-section { padding-block: 62px }
   header { height: 64px }

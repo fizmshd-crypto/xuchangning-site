@@ -114,20 +114,48 @@ dialog::backdrop { background: #14141473; backdrop-filter: blur(8px) }
   background: white;
   overscroll-behavior: contain;
 }
-.case-layout { display: grid; grid-template-columns: 1fr 1fr; height: min(780px, 86dvh) }
+.case-layout { display: grid; grid-template-columns: 46% 54%; height: min(780px, 86dvh) }
 .gallery, .review { padding: 36px; overflow: auto; min-width: 0 }
 .gallery {
+  container-type: inline-size;
+  padding-inline: 24px;
   background: #f5f3ee;
   display: flex;
   flex-direction: column;
   gap: 12px;
   text-align: center;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
 }
-.slides { position: relative; width: 100%; flex: 1; min-height: 180px }
-.slides .thumbnail { position: absolute; inset: 0; width: fit-content; max-width: 75%; margin: auto }
-.slides img { width: auto; height: 100%; object-fit: contain; border-radius: 10px }
+.slides {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  flex: 1;
+  min-height: 180px;
+}
+.slides .thumbnail {
+  display: flex;
+  align-items: end;
+  height: 100%;
+  max-height: calc((100cqw - 110px) * 2.1);
+  overflow: hidden;
+  border: 5px solid #1c1c1f;
+  border-radius: clamp(20px, 3.6dvh, 34px);
+  box-shadow: 0 0 0 1px #929296, 0 0 0 2px #323236, 0 4px 8px #211c1426, 0 18px 32px -12px #26221a52;
+  background: #232326;
+}
+.slides .thumbnail img { flex: none; width: auto; max-width: none; height: 105% }
+.video-frame .thumbnail { max-height: calc((100cqw - 110px) * 1.77) }
+.video-frame .thumbnail img { height: 100% }
+.slides > .round { background: #ffffffb8; backdrop-filter: blur(12px); border-color: #fff }
+.slides .thumbnail svg { bottom: 11%; opacity: .72; transition: opacity .25s }
+@media (hover: hover) and (pointer: fine) {
+  .slides .thumbnail svg { bottom: 8px; opacity: 0 }
+  .slides .thumbnail:is(:hover, :focus-visible) svg { opacity: 1 }
+}
 .caption {
   display: flex;
   flex-direction: column;
@@ -144,16 +172,33 @@ dialog::backdrop { background: #14141473; backdrop-filter: blur(8px) }
   font-size: 12.5px;
   font-weight: 500;
   color: var(--secondary);
-  white-space: nowrap;
+  text-wrap: balance;
 }
-.gallery strong { padding: 14px 8px; font-size: 14px; border-radius: 14px; background: white }
 .gallery small { font-size: 12px; color: var(--secondary) }
 .dot { display: grid; width: 22px; height: 26px; place-items: center }
 .dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #c6c3be }
 .dot[aria-current=true]::before { background: var(--ink) }
+.case-layout, .review, .gallery {
+  scrollbar-width: thin;
+  scrollbar-color: #3c332b38 transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  .case-layout, .review, .gallery { scrollbar-width: auto; scrollbar-color: auto }
+  :is(.case-layout, .review, .gallery)::-webkit-scrollbar { width: 5px }
+  :is(.case-layout, .review, .gallery)::-webkit-scrollbar-thumb { border-radius: 5px; background: #3c332b38 }
+}
 .review { color: var(--body); line-height: 1.75; font-size: 15px }
-.review h3 { font-size: 22px; font-weight: 600; margin: 14px 0 }
-.highlight { display: block; padding: 18px; background: var(--subtle); border-radius: 16px; font-size: 17px }
+@media (min-width: 1024px) {
+  .review { margin: 26px 70px 26px 0; padding-block: 8px; padding-right: 24px }
+}
+.case-date { font-size: 13px; color: var(--secondary); letter-spacing: .04em }
+.review h3 { font-size: 22px; font-weight: 600; line-height: 1.4; margin: 8px 0; text-wrap: balance }
+.review .tag { background: transparent; border: 1px solid #14141426 }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); margin: 26px 0; text-align: center }
+.kpis div { display: flex; flex-direction: column-reverse; justify-content: start; gap: 7px; padding: 0 4px }
+.kpis div + div { border-left: 1px solid #1414141c }
+.kpis dt { font-size: 12px; line-height: 1.45; color: var(--secondary); text-wrap: balance }
+.kpis dd { font-size: clamp(24px, 2.5vw, 32px); font-weight: 650; line-height: 1.1; letter-spacing: -.03em; color: var(--ink) }
 .review h4 { margin: 28px 0 14px; font-size: 19px; font-weight: 600 }
 .review p, .review li { margin-bottom: 16px; color: #535353 }
 .review p strong { display: block; margin-bottom: 4px }
@@ -185,10 +230,13 @@ dialog::backdrop { background: #14141473; backdrop-filter: blur(8px) }
 .lightbox .next { right: 12px }
 .round.close { top: 14px; right: 14px }
 @media (max-width: 1023px) {
-  .case-layout { display: block; height: auto; max-height: 86dvh; overflow: auto; overscroll-behavior: contain }
+  .detail { padding-top: 62px; background: #f5f3ee }
+  .case-layout { display: block; height: auto; max-height: calc(86dvh - 62px); overflow: auto; overscroll-behavior: contain }
   .gallery, .review { padding: 24px 18px }
-  .gallery { padding-top: 48px }
-  .gallery strong { font-size: 12px }
-  .slides { flex: none; height: min(44dvh, 440px) }
+  .gallery { padding-top: 6px }
+  .review { background: white }
+  .slides { flex: none; height: min(44dvh, 440px, 96vw) }
+  .caption { max-width: 100%; padding-inline: 12px }
+  .kpis dd { font-size: clamp(20px, 6vw, 28px) }
   .review h3 { font-size: 20px }
 }
