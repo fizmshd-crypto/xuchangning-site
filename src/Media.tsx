@@ -1,8 +1,8 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { articles, categories, type Category } from './data/articles'
 import { copy, cover, platforms, xhs, type Lang } from './data/site'
-import { ZoomImage } from './Gallery'
+import { Modal, ZoomImage } from './Gallery'
 import './media.css'
 
 function ArticleList({ lang, filter }: { lang: Lang; filter: Category | 'all' }) {
@@ -25,79 +25,20 @@ function ArticleList({ lang, filter }: { lang: Lang; filter: Category | 'all' })
   </div>
 }
 
-type Sheet = { title: string; summary: string; href: string; date?: string; photo?: boolean }
-
-function Folder({ index, lang, sheets, open, toggle }: {
-  index: number
-  lang: Lang
-  sheets: Sheet[]
-  open: boolean
-  toggle: () => void
-}) {
-  const t = copy[lang]
-  const platform = platforms[index]
-  const [focused, focus] = useState<number>()
-  const empty = !sheets.length
-
-  return <div className={'folder' + (open ? ' open' : '') + (empty ? ' empty' : '')}>
-    <button className="folder-trigger" aria-expanded={open} onClick={() => {
-      focus(undefined)
-      toggle()
-    }}>
-      <span className="folder-back" />
-      <span className="folder-front" />
-      <span className="folder-name">{platform[lang]}{empty && <small>{t.planned}</small>}</span>
-    </button>
-    {empty && <div className="coming">
-      <p>{t.coming}</p>
-      {open && <a target="_blank" rel="noopener noreferrer" href={platform.href}>{t.douyin}<ArrowUpRight size={15} /></a>}
-    </div>}
-    {sheets.map(({ title, summary, date, href, photo }, i) => {
-      const active = open && focused === i
-      const style = { '--slot': i - (sheets.length - 1) / 2, '--index': i } as CSSProperties
-      return <article key={i} style={style} aria-hidden={!open}
-        className={'sheet' + (active ? ' focused' : '')}
-        onClick={e => {
-          if (active && !(e.target as Element).closest('button, a, dialog')) focus(undefined)
-        }}
-        onPointerEnter={e => {
-          if (open && !active && e.pointerType === 'mouse') focus(i)
-        }}
-        onPointerMove={e => {
-          if (open && !active && e.pointerType === 'mouse' && (e.movementX || e.movementY)) focus(i)
-        }}
-        onPointerLeave={e => {
-          if (e.pointerType === 'mouse' && active && !e.currentTarget.querySelector('dialog')) focus(undefined)
-        }}>
-        <button className="select-sheet" tabIndex={open ? 0 : -1} aria-label={title} aria-pressed={active}
-          onClick={() => focus(i)} onFocus={e => { if (e.target.matches(':focus-visible')) focus(i) }} />
-        <h3>{title}</h3>
-        {photo && (active ? <ZoomImage lang={lang} image={cover} /> :
-          <img src={cover.src} loading="lazy" decoding="async" alt="" />)}
-        <p>{summary}</p>
-        <div className="sheet-footer">
-          {date && <time dateTime={date.replaceAll('.', '-')}>{date}</time>}
-          {active && <a href={href} target="_blank" rel="noopener noreferrer">{t.details}<ArrowUpRight size={16} /></a>}
-        </div>
-      </article>
-    })}
-  </div>
-}
+const channels = platforms.slice(0, 3)
+const hoverFolders = matchMedia('(hover: hover) and (min-width: 851px)')
 
 export function Media({ lang }: { lang: Lang }) {
   const t = copy[lang]
   const [channel, setChannel] = useState<number>()
-  const folders: Sheet[][] = [
-    articles.map(article => ({ ...article[lang], date: article.date, href: article.href })),
-    [
-      { title: t.profile, summary: t.focus, href: xhs },
-      { title: cover[lang], summary: t.metrics, href: xhs, photo: true },
-    ],
-    [],
-  ]
+  const [reading, read] = useState<'profile' | 'note'>()
+  const redNote = {
+    profile: { title: t.profile, text: t.focus },
+    note: { title: cover[lang], text: t.metrics },
+  }
+  const current = reading && redNote[reading]
 
   useEffect(() => {
-    if (channel === undefined) return
     function outside(event: MouseEvent) {
       if (!(event.target as Element).closest('.folder, .language, dialog')) setChannel(undefined)
     }
@@ -110,19 +51,78 @@ export function Media({ lang }: { lang: Lang }) {
       document.removeEventListener('click', outside)
       document.removeEventListener('keydown', escape)
     }
-  }, [channel])
+  }, [])
 
-  return <section id="media" className="wrap block-section">
-    <h2>{t.media}</h2>
+  function showReading(key: 'profile' | 'note') {
+    setChannel(undefined)
+    read(key)
+  }
+
+  return <section id="media">
+    <div className="section-head">
+      <div><div className="eyebrow">03 // SELF-MEDIA</div><h2>{t.media}</h2></div>
+      <div className="statement">{t.mediaLine}
+        <div>{channels.map((platform, i) => <a key={platform.href} href={platform.href}
+          target={i === 0 ? undefined : '_blank'} rel="noopener noreferrer">{platform[lang]}</a>)}</div>
+      </div>
+    </div>
     <div className="folders">
-      {folders.map((sheets, i) => <Folder key={i} index={i} lang={lang} sheets={sheets}
-        open={channel === i} toggle={() => setChannel(channel === i ? undefined : i)} />)}
-      {channel !== undefined && <button className="round fold" aria-label={t.close}
-        onClick={() => setChannel(undefined)}><X /></button>}
+      {channels.map((platform, i) => {
+        const active = channel === i
+        const planned = platform.status === 'planned'
+        const open = active && !planned
+        const sheetProps = (n: number, count: number) => ({
+          className: 'sheet', tabIndex: open ? 0 : -1, 'aria-hidden': !open,
+          style: { '--slot': n - (count-1)/2, '--n': n } as CSSProperties,
+        })
+        return <div className={'folder' + (open ? ' open' : '')} key={platform.href}
+          onPointerMove={e => {
+            if (!active && !reading && hoverFolders.matches && e.pointerType === 'mouse') setChannel(i)
+          }}
+          onPointerLeave={e => {
+            if (hoverFolders.matches && e.pointerType === 'mouse') setChannel(undefined)
+          }}>
+          <div className="folder-art">
+            <div className="backplate" />
+            <div className="paper-stack" />
+            <button className="folder-trigger" aria-expanded={active}
+              onClick={e => {
+                if (open && hoverFolders.matches && (e.nativeEvent as PointerEvent).pointerType === 'mouse') {
+                  if (i === 0) location.assign(platform.href)
+                  else showReading('profile')
+                } else setChannel(active ? undefined : i)
+              }}>
+              <span className="folder-label">0{i+1} / {i === 0 ? t.wechatTab : platform[lang]}</span>
+              <span className="pocket">
+                {i === 1 && <span className="memo"><img src="/assets/clock/04-paperclip.png" loading="lazy" decoding="async" alt="" /></span>}
+                {planned && active && <span className="coming">{t.coming}</span>}
+              </span>
+              <strong>{i === 0 ? t.wechatTitle : platform[lang]}
+                {planned && <span className="tag">{t.planned}</span>}
+              </strong>
+            </button>
+            {i === 0 && articles.map((article, n) => <a key={article.href} {...sheetProps(n, articles.length)}
+              href={article.href} target="_blank" rel="noopener noreferrer" onClick={() => setChannel(undefined)}>
+              <small>{article.date} ↗</small>{article[lang].title}
+            </a>)}
+            {i === 1 && (['profile', 'note'] as const).map((key, n) =>
+              <button key={key} {...sheetProps(n, 2)} onClick={() => showReading(key)}>
+                <small>0{n+1} ↗</small>{redNote[key].title}
+                {key === 'note' && open && <img src={cover.src} loading="lazy" decoding="async" alt="" />}
+              </button>)}
+          </div>
+        </div>
+      })}
     </div>
-    <div className="text-center">
-      <a className="pill" href="/articles">{t.seeAll}<ArrowRight /></a>
-    </div>
+    <a className="archive-link" href="/articles">{t.seeAll} →</a>
+    <div className="archive-foot"><span>ARCHIVE // 03 · {t.updates}</span><a href="#about">{t.down} ↓</a></div>
+    {current && <Modal lang={lang} close={() => read(undefined)} label={current.title}>
+      <div className="reading"><h3>{current.title}</h3>
+        {reading === 'note' && <ZoomImage lang={lang} image={cover} />}
+        <p>{current.text}</p>
+        <a className="pill dark" href={xhs} target="_blank" rel="noopener noreferrer">{platforms[1][lang]} ↗</a>
+      </div>
+    </Modal>}
   </section>
 }
 
@@ -132,6 +132,7 @@ export function Articles({ lang }: { lang: Lang }) {
     articles.some(article => article.category === key))
   const filters: ('all' | Category)[] = ['all', ...active]
   return <main className="wrap library">
+    <a href="/#media" className="eyebrow inline-flex items-center gap-2"><ArrowLeft size={16}/>{copy[lang].back}</a>
     <h1>{copy[lang].library}</h1>
     <div className="my-8 flex flex-wrap gap-2">
       {filters.map(key => <button key={key} className={'pill' + (filter === key ? ' dark' : '')}

@@ -27,3 +27,4 @@ pnpm-debug.log*
 
 # Internal planning docs (keep local by default; review before public push)
 docs/references/
+docs/design-refs/

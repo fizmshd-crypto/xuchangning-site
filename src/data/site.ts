@@ -5,7 +5,7 @@ export const motto = '学道学做人 · 修道修本心'
 export const email = 'hello@xuchangning.com'
 export const wechat = 'mjk030403'
 export const xhs = 'https://xhslink.com/o/1KbqGvozqnS'
-export const portrait = '/images/hero/portrait.webp'
+export const avatar = '/assets/avatar/wechat-avatar.jpg'
 export const qr = { src: '/images/contact/wechat-qr.webp', zh: '微信二维码', en: 'WeChat QR code' }
 export const cover = {
   src: '/images/media/xhs-viral-cover.webp',
@@ -14,21 +14,10 @@ export const cover = {
 }
 
 export const navigation = [
-  { id: 'home', zh: '首页', en: 'Home' },
-  { id: 'experience', zh: '经历', en: 'Experience' },
+  { id: 'experience', zh: '经历与作品', en: 'Experience' },
   { id: 'media', zh: '自媒体', en: 'Media' },
   { id: 'about', zh: '关于我', en: 'About' },
 ]
-
-export const orbitCards = [
-  { icon: 'trend', zh: '累计涨粉', en: 'Followers', value: { zh: '5万+', en: '50K+' } },
-  { icon: 'workflow', zh: 'AI 工作流', en: 'AI Workflow', subtitle: { zh: '提效内容生产', en: 'Faster content ops' } },
-  { icon: 'pen', zh: '深度写作', en: 'Deep Writing', subtitle: { zh: '长期公开表达', en: 'Writing in public' } },
-  { icon: 'film', zh: 'AI 自媒体', en: 'AI Creator', subtitle: { zh: '探索 AI + IP', en: 'Building AI + IP' } },
-  { icon: 'growth', zh: '内容增长', en: 'Content Growth', subtitle: { zh: '流量与变现闭环', en: 'Traffic to revenue' } },
-  { icon: 'layers', zh: '账号操盘', en: 'Account Ops', subtitle: { zh: '0-1 矩阵增长', en: '0–1 matrix growth' } },
-  { icon: 'star', zh: '单月变现', en: 'Peak/mo', value: { zh: '60万', en: '¥600K' } },
-] as const
 
 export const platforms = [
   { zh: '微信公众号', en: 'WeChat', href: '/articles', status: 'active' },
@@ -41,10 +30,17 @@ export const videoPlatforms: (typeof platforms[number])[] = []
 
 export const copy = {
   zh: {
-    name: '许长宁', menu: '导航菜单', contact: '联系合作', back: '返回首页',
+    name: '许长宁', drag: '拖拽或滚轮旋转展墙', prevJob: '上一段', nextJob: '下一段',
+    practice: '账号操盘、深度写作与 AI 自媒体实战记录。',
+    mediaLine: '用公开表达沉淀思考，把真实经验做成可复用的内容作品。',
+    wechatTab: '公众号', wechatTitle: '微信公众号',
+    updates: '持续更新中', down: '向下滚动 · 关于我', top: '返回顶部', open: '杭州 / 开放合作',
+    role: '身份', field: '内容增长 · AI 自媒体', belief: '理念', principle: '修道修本心',
+    copyEmail: '复制邮箱', emailFailed: '请选中邮箱复制', message: '微信联系',
+    bento: [['内容与增长', '把选题、流量与私域变现连起来。'], ['AI 工作流', '把重复劳动交给工具，把判断留给人。'], ['长期表达', '在日更中练习观察，在长文中复盘。']], menu: '导航菜单', contact: '联系合作', back: '返回首页',
     subtitle: '用内容驱动增长，用作品记录路径。', view: '查看经历',
-    media: '个人自媒体', scroll: '向下滚动探索', space: '个人空间 · 持续记录',
-    experience: '工作经历', expand: '展开案例', work: '做了什么内容', results: '做出什么成绩',
+    media: '个人自媒体', scroll: '向下滚动，或点击表盘探索', space: '个人空间 · 持续记录',
+    experience: '工作经历', expand: '展开实战复盘', work: '做了什么内容', results: '做出什么成绩',
     previous: '上一个案例', next: '下一个案例', prevImage: '上一张', nextImage: '下一张',
     zoom: '放大查看', close: '关闭',
     note: '注：早期多条爆款原视频因原公司账号调整已隐藏，此处保留主账号主页记录。',
@@ -72,10 +68,17 @@ export const copy = {
     copy: '复制微信号', copied: '已复制 ✓', failed: '请长按或选中微信号复制', emailNote: '点击即可发送合作邮件',
   },
   en: {
-    name: 'Xu Changning', menu: 'Navigation', contact: 'Contact', back: 'Back home',
+    name: 'Xu Changning', drag: 'Drag or scroll to rotate', prevJob: 'Previous', nextJob: 'Next',
+    practice: 'Account operations, long-form writing, and AI creator practice.',
+    mediaLine: 'Writing in public helps me turn hands-on experience into work others can use.',
+    wechatTab: 'WeChat', wechatTitle: 'WeChat Official',
+    updates: 'Ongoing', down: 'Scroll to About', top: 'Back to top', open: 'Hangzhou / Available',
+    role: 'Role', field: 'Content growth · AI creator', belief: 'Belief', principle: 'Stay true to your heart',
+    copyEmail: 'Copy email', emailFailed: 'Select email to copy', message: 'WeChat',
+    bento: [['Content & growth', 'From topic selection to reach and sales.'], ['AI workflows', 'Tools handle repetition. People make the calls.'], ['Writing in public', 'Daily notes for observation, essays for reflection.']], menu: 'Navigation', contact: 'Contact', back: 'Back home',
     subtitle: 'Driving growth through content, documenting the path through work.', view: 'View Experience',
-    media: 'Personal Media', scroll: 'Scroll to explore', space: 'Personal space · Ongoing notes',
-    experience: 'Experience', expand: 'View case', work: 'What I did', results: 'Results',
+    media: 'Personal Media', scroll: 'Scroll or tap the dial to explore', space: 'Personal space · Ongoing notes',
+    experience: 'Experience', expand: 'View case study', work: 'What I did', results: 'Results',
     previous: 'Previous case', next: 'Next case', prevImage: 'Previous image', nextImage: 'Next image',
     zoom: 'Enlarge image', close: 'Close',
     note: 'The company has hidden several early videos following account changes. This screenshot documents the main profile.',

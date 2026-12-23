@@ -49,6 +49,7 @@ export function ImageArrows({ lang, move }: { lang: Lang; move: (step: number) =
 export function ZoomImage({ image, lang, move }: { image: Picture; lang: Lang; move?: (step: number) => void }) {
   const [open, setOpen] = useState(false)
   const [zoom, setZoom] = useState(false)
+  if (!image.src.trim()) return null
   const picture = <img src={image.src} alt={image[lang]} loading="lazy" decoding="async" />
   return <>
     <button className="thumbnail" aria-label={copy[lang].zoom + ' · ' + image[lang]}

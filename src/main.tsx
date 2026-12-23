@@ -1,74 +1,182 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowLeft, ArrowUpRight, Menu, X } from 'lucide-react'
-import { copy, copyright, languages, navigation, type Lang } from './data/site'
+import { ArrowUpRight } from 'lucide-react'
+import { copy, languages, navigation, type Lang } from './data/site'
 import { Hero } from './Hero'
 import { Experiences } from './Experiences'
 import { Articles, Media } from './Media'
-import { About, Contact } from './Contact'
+import { About } from './Contact'
 import './style.css'
 
 const library = /^\/articles\/?$/.test(location.pathname)
 
-function Header({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => void }) {
+function Header({ lang, setLang, workReady }: { lang: Lang; setLang: (lang: Lang) => void; workReady: boolean }) {
   const t = copy[lang]
-  const [active, setActive] = useState('home')
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
+  const [active, setActive] = useState(library ? 'media' : '')
   useEffect(() => {
+    if (library) return
+    const sections = navigation.map(({ id }) => document.getElementById(id)!)
     function update() {
-      setScrolled(scrollY > 24)
-      if (!library) {
-        const current = navigation.findLast(({ id }) =>
-          document.getElementById(id)!.getBoundingClientRect().top <= innerHeight * 0.35)
-        setActive(current?.id ?? 'home')
-      }
-    }
-    function dismiss(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false)
+      setActive(sections.findLast(el =>
+        el.getBoundingClientRect().top <= (el.id === 'experience' ? .5 : innerHeight * .35))?.id ?? '')
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
-    window.addEventListener('keydown', dismiss)
     return () => {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
-      window.removeEventListener('keydown', dismiss)
     }
   }, [])
-
-  return <header className={scrolled || open ? 'solid' : ''} onBlur={e => {
-    if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
-  }}>
-    <div className="wrap relative flex h-full items-center justify-between">
-      <a className="brand" href={library ? '/' : '#home'} onClick={() => setOpen(false)}>{t.name}</a>
-      {!library && <nav id="nav" className={open ? 'expanded' : ''}>
-        {navigation.map(item => <a key={item.id} href={'#' + item.id}
-          aria-current={active === item.id ? 'location' : undefined}
-          onClick={() => setOpen(false)}>{item[lang]}</a>)}
-      </nav>}
-      <div className="flex items-center gap-3 md:gap-5">
-        <div className="language">
-          <button aria-pressed={lang === 'zh'} onClick={() => setLang('zh')}>{languages.zh}</button>
-          <span>/</span>
-          <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>{languages.en}</button>
-        </div>
-        {library ? <a className="pill dark" href="/"><ArrowLeft />{t.back}</a> :
-          <><a href="#contact" className="pill dark" onClick={() => setOpen(false)}>{t.contact}<ArrowUpRight /></a>
-            <button className="md:hidden" aria-label={t.menu} aria-controls="nav"
-              aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></>}
+  const base = library ? '/' : ''
+  return <header>
+    <a className="brand" href={library ? '/' : '#home'} aria-label={t.name}><b>许</b><span>{t.name}</span></a>
+    <nav>{navigation.map(item => <a key={item.id} href={base + '#' + item.id}
+      aria-current={active === item.id && (item.id !== 'experience' || workReady) ? 'location' : undefined}>{item[lang]}</a>)}</nav>
+    <div className="tools">
+      <div className="language">
+        <button aria-pressed={lang === 'zh'} onClick={() => setLang('zh')}>{languages.zh}</button>/
+        <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>{languages.en}</button>
       </div>
+      <a href={base + '#contact'} className="pill dark">{t.contact}<ArrowUpRight /></a>
     </div>
   </header>
 }
 
+const sweepDistance = '450svh'
+const dialStart = .01
+const sweepStart = .78
+const stride = .42
+
+function Showcase({ lang, onReady }: { lang: Lang; onReady: (ready: boolean) => void }) {
+  const stage = useRef<HTMLDivElement>(null)
+  const workStart = useRef<HTMLDivElement>(null)
+  const [index, setIndex] = useState(0)
+  const [scrollHour, setScrollHour] = useState<number | null>(null)
+  useEffect(() => {
+    const el = stage.current!
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    const wall = el.querySelector<HTMLElement>('.reveal')!
+    const sweep = el.querySelector<HTMLElement>('.sweep')!
+    const clock = el.querySelector<HTMLElement>('.landing')!
+    const hand = clock.querySelector<HTMLElement>('.hand')!
+    wall.inert = true
+    let p = 0, target = 0, wallProgress = 0
+    let frame = 0, last = 0
+
+    function draw(now: number) {
+      frame = 0
+      const dt = last ? Math.min(64, now - last) : 1000 / 60
+      const delta = target - p
+      const next = reduce.matches || Math.abs(delta) < .00005
+        ? target : p + delta * (1 - Math.pow(.89, dt * .06))
+      // Show twelve o'clock at the handoff even on a fast flick.
+      const crosses = (stop: number) => (p - stop) * (next - stop) < 0
+      if (!reduce.matches && crosses(sweepStart)) p = sweepStart
+      else if (!reduce.matches && crosses(dialStart)) p = dialStart
+      else p = next
+
+      const phase = p < dialStart ? 'idle' : p <= sweepStart ? 'dial' : p < 1 ? 'sweep' : 'work'
+      const complete = phase === 'work'
+      const preview = phase === 'sweep'
+      const dialAngle = Math.min(1, (p - dialStart) / (sweepStart - dialStart)) * 360
+      if (phase === 'idle') {
+        hand.style.removeProperty('--scroll-angle')
+        setScrollHour(null)
+      } else {
+        hand.style.setProperty('--scroll-angle', dialAngle + 'deg')
+        setScrollHour(Math.round(dialAngle / 30) % 12)
+      }
+
+      const turn = preview ? (p - sweepStart) / (1 - sweepStart) : 0
+      const wiping = preview && !reduce.matches
+      const angle = turn * 360
+      const exit = Math.min(1, Math.max(0, (wallProgress - 3.5 * stride) * 1.65))
+      const feather = Math.min(2, angle, 360 - angle)
+      wall.style.maskImage = wiping
+        ? `conic-gradient(at 50% var(--axis), transparent, black ${feather}deg, black ${angle}deg, transparent 0)`
+        : ''
+      wall.style.visibility = preview || complete ? 'visible' : 'hidden'
+      wall.style.opacity = String(complete ? 1 - exit : wiping ? 1 : turn)
+      wall.style.transform = exit && !reduce.matches ? 'scale(' + (1 - exit * .16) + ')' : ''
+      sweep.hidden = !wiping
+      if (wiping) sweep.style.transform = 'rotate(' + angle + 'deg)'
+      clock.style.visibility = complete ? 'hidden' : ''
+      clock.inert = preview || complete
+      const locked = !complete
+      if (wall.inert !== locked) {
+        wall.inert = locked
+        onReady(complete)
+      }
+      if (complete) setIndex(Math.min(3, Math.round(wallProgress / stride)))
+      if (p !== target) {
+        last = now
+        frame = requestAnimationFrame(draw)
+      } else last = 0
+    }
+    function update() {
+      const boundary = workStart.current!.offsetTop
+      target = Math.max(0, Math.min(1, scrollY / boundary))
+      // Anchor and phase boundaries can land between physical scroll pixels.
+      for (const stop of [dialStart, sweepStart, 1]) {
+        if (Math.abs(scrollY - boundary * stop) <= .5) target = stop
+      }
+      wallProgress = Math.max(0, (scrollY - boundary) / el.offsetHeight)
+      if (!frame) frame = requestAnimationFrame(draw)
+    }
+    function shortcut(event: MouseEvent) {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (!(event.target instanceof Element && event.target.closest('a[href="#experience"]'))) return
+      const start = workStart.current!.offsetTop * sweepStart
+      if (scrollY >= start || reduce.matches) return
+      // Skip the dial, then let the native anchor smoothly scroll the remaining distance.
+      p = sweepStart
+      window.scrollTo({ top: start, behavior: 'instant' })
+      update()
+    }
+    update()
+    document.addEventListener('click', shortcut)
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    reduce.addEventListener('change', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener('click', shortcut)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      reduce.removeEventListener('change', update)
+    }
+  }, [onReady])
+  function select(next: number) {
+    const target = (next + 4) % 4
+    window.scrollTo({ top: workStart.current!.offsetTop + stage.current!.offsetHeight * target * stride, behavior: 'instant' })
+    setIndex(target)
+  }
+  return <section id="home" style={{ height: `calc(${sweepDistance} + ${(1 + stride * 3.5) * 100}dvh)` }}>
+    <div id="experience" ref={workStart} style={{ top: sweepDistance }} />
+    <div className="stage" ref={stage}>
+      <Hero lang={lang} scrollHour={scrollHour} />
+      <div className="reveal"><Experiences lang={lang} index={index} select={select} /></div>
+      <div className="sweep" hidden />
+    </div>
+  </section>
+}
+
 function App() {
+  const [workReady, setWorkReady] = useState(false)
   const [lang, setLang] = useState<Lang>(() => {
     try { return localStorage.getItem('lang') === 'en' ? 'en' : 'zh' }
     catch { return 'zh' }
   })
+  useEffect(() => {
+    if (library) return
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('entered', entry.isIntersecting)
+    }, { threshold: .08 })
+    document.querySelectorAll('.folders, .bento').forEach(el => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
   const t = copy[lang]
   useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en'
@@ -78,22 +186,13 @@ function App() {
   }, [lang, t])
 
   return <>
-    <Header lang={lang} setLang={setLang} />
+    <Header lang={lang} setLang={setLang} workReady={workReady} />
     {library ? <Articles lang={lang} /> : <>
       <main>
-        <section id="home">
-          <Hero lang={lang} />
-          <div className="wrap hero-foot">
-            <span>{copyright} {t.name}</span>
-            <a href="#experience" className="flex items-center gap-2"><ArrowDown size={17} />{t.scroll}</a>
-            <span>{t.space}</span>
-          </div>
-        </section>
-        <Experiences lang={lang} />
+        <Showcase lang={lang} onReady={setWorkReady} />
         <Media lang={lang} />
         <About lang={lang} />
       </main>
-      <Contact lang={lang} />
     </>}
   </>
 }

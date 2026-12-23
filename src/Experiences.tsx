@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { experiences, type Experience } from './data/experiences'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { experiences } from './data/experiences'
 import { copy, type Lang } from './data/site'
 import { ImageArrows, Modal, ZoomImage } from './Gallery'
+import { Method, Poster } from './Poster'
 import './experience.css'
 
 function splitCaption(text: string): [string, string?] {
@@ -16,7 +17,11 @@ function splitCaption(text: string): [string, string?] {
   return [text]
 }
 
-function CaseStudy({ job, lang, close }: { job: Experience; lang: Lang; close: () => void }) {
+type WallProps = { index: number; lang: Lang; select: (next: number) => void }
+
+function CaseStudy({ index: current, lang, close, select }: WallProps & { close: () => void }) {
+  const job = experiences[current]
+  const company = (step: number) => experiences[(current + step + 4) % 4][lang].title.split(' · ')[0]
   const t = copy[lang]
   const content = job[lang]
   const { gallery } = job
@@ -44,16 +49,16 @@ function CaseStudy({ job, lang, close }: { job: Experience; lang: Lang; close: (
         </div> : <small>{t.note}</small>}
       </div>
       <article className="review">
-        <span className="case-date">{job.date}</span>
+        <span className="case-date"><b>0{current + 1} //</b> {job.date}</span>
         <h3>{content.title}</h3>
         <dl className="kpis">
           {content.kpis.map(([value, label]) => <div key={label}>
             <dt>{label}</dt>
-            <dd>{value}</dd>
+            <dd>{value.replace('+', '')}{value.endsWith('+') && <em>+</em>}</dd>
           </div>)}
         </dl>
         <div className="my-4 flex flex-wrap gap-2">
-          {content.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
+          {content.tags.map(tag => <span key={tag} className="skill">[ {tag} ]</span>)}
         </div>
         <p>{content.description}</p>
         <h4>{t.results}</h4>
@@ -66,154 +71,139 @@ function CaseStudy({ job, lang, close }: { job: Experience; lang: Lang; close: (
         {content.work.map(([title, text]) => <p key={title}><strong>{title}</strong>{text}</p>)}
       </article>
     </div>
+    <div className="case-switch">
+      <button onClick={() => select(current - 1)}><ArrowLeft />{t.prevJob}{lang === 'zh' ? '：' : ' '}{company(-1)}</button>
+      <button onClick={() => select(current + 1)}>{t.nextJob}{lang === 'zh' ? '：' : ' '}{company(1)}<ArrowRight /></button>
+    </div>
   </Modal>
 }
 
-export function Experiences({ lang }: { lang: Lang }) {
+export function Experiences({ lang, index, select }: WallProps) {
   const t = copy[lang]
-  const [selected, select] = useState<Experience>()
+  const [open, setOpen] = useState(false)
   const track = useRef<HTMLDivElement>(null)
   const motion = useRef({
-    position: 0, target: null as number | null, resume: 0,
-    keyboard: false, modal: false, dragged: false,
-    drag: null as { id: number; x: number; y: number; start: number; width: number } | null,
+    position: 0, dragged: false, wheelTime: 0, wheelDelta: 0,
+    drag: null as null | { id: number; x: number; last: number; time: number; speed: number; start: number; width: number },
   }).current
 
-  function pause() {
-    motion.resume = performance.now() + 1500
-  }
-
-  function step(direction: number) {
-    if (motion.drag) return
-    pause()
-    motion.target = Math.round(motion.target ?? motion.position) + direction
-  }
-
   useEffect(() => {
-    const row = track.current!
-    const stage = row.parentElement!
-    const mouse = matchMedia('(any-hover: hover)')
-    const cards = Array.from(row.children) as HTMLButtonElement[]
+    const columns = Array.from(track.current!.children) as HTMLElement[]
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    let last = 0, frame = 0, painted = NaN
-
+    let frame = 0, last = performance.now()
     function draw(now: number) {
-      const dt = Math.min(50, now - last)
+      const delta = index - motion.position
+      if (!motion.drag) {
+        if (reduced.matches || Math.abs(delta) < .001) motion.position = index
+        else motion.position += delta * (1 - Math.exp(-Math.min(now - last, 60) / 92))
+      }
       last = now
-      if (motion.target !== null) {
-        const remaining = motion.target - motion.position
-        if (reduced.matches || Math.abs(remaining) < .001) {
-          motion.position = motion.target
-          motion.target = null
-        } else motion.position += remaining * (1 - Math.exp(-dt / 82))
-      } else if (!reduced.matches && !motion.drag && !motion.keyboard && !motion.modal &&
-        now > motion.resume && !(mouse.matches && stage.matches(':hover'))) {
-        motion.position += dt / 10500 * Math.min(1, (now - motion.resume) / 550)
-      }
-      if (painted !== motion.position) {
-        painted = motion.position
-        cards.forEach((card, i) => {
-          // Wrap only at the invisible back of the ring.
-          const offset = i - painted
-          const d = offset - Math.round(offset / cards.length) * cards.length
-          const distance = Math.abs(d)
-          const scale = 1 - distance * .115
-          const layer = String(10 - Math.round(distance * 4))
-          if (card.style.zIndex !== layer) card.style.zIndex = layer
-          const tabIndex = Math.round(d) === 0 ? 0 : -1
-          if (card.tabIndex !== tabIndex) card.tabIndex = tabIndex
-          const pointer = distance > 1.88 ? 'none' : ''
-          if (card.style.pointerEvents !== pointer) card.style.pointerEvents = pointer
-          card.style.opacity = String(Math.min(1 - distance * .12, (2 - distance) * 1.8))
-          card.style.transform = `translateX(${d * (112 - 6 * distance)}%) perspective(850px)
-            rotateY(${-d * 27}deg) scale(${scale})`
-        })
-      }
+      columns.forEach((col, i) => {
+        const d = i - 2 - motion.position
+        const depth = Math.abs(d)
+        if (depth > 3.1) {
+          col.style.visibility = 'hidden'
+          return
+        }
+        col.style.visibility = ''
+        col.style.transform = `translateX(${d * (105 + 1.7*d*d)}%) perspective(1800px) rotateY(${-d * 17}deg)
+          scale(${1 + .042 * d*d}, ${1 + .032 * d*d})`
+        col.style.opacity = String(Math.max(0, Math.min(1, 3.1 - depth)))
+      })
+      if (motion.drag || motion.position !== index) frame = requestAnimationFrame(draw)
+    }
+    const row = track.current!
+    function start() {
+      cancelAnimationFrame(frame)
       frame = requestAnimationFrame(draw)
     }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame)
-      if (entry.isIntersecting) {
-        last = performance.now()
-        motion.resume = last + 1500
-        draw(last)
-      }
-    })
-    observer.observe(row)
+    draw(last)
+    row.addEventListener('pointerdown', start)
     return () => {
-      observer.disconnect()
       cancelAnimationFrame(frame)
+      row.removeEventListener('pointerdown', start)
     }
-  }, [motion])
+  }, [index, motion])
 
   function drag(e: PointerEvent<HTMLDivElement>) {
     const origin = motion.drag
     if (!origin || origin.id !== e.pointerId) return
     const dx = e.clientX - origin.x
-    if (Math.hypot(dx, e.clientY - origin.y) > 6) motion.dragged = true
-    if (motion.dragged) motion.position = origin.start - dx / origin.width
+    if (Math.abs(dx) > 6) motion.dragged = true
+    if (!motion.dragged) return
+    const dt = Math.max(1, e.timeStamp - origin.time)
+    origin.speed = .35 * origin.speed + .65 * (origin.last - e.clientX) / dt
+    origin.last = e.clientX
+    origin.time = e.timeStamp
+    motion.position = Math.min(3.14, Math.max(-.14, origin.start - dx / origin.width))
   }
 
   function finish(e: PointerEvent<HTMLDivElement>) {
-    if (motion.drag?.id !== e.pointerId) return
-    if (e.type === 'pointerup') drag(e)
-    if (motion.dragged) motion.target = Math.round(motion.position)
+    const origin = motion.drag
+    if (!origin || origin.id !== e.pointerId) return
     motion.drag = null
-    pause()
+    if (!motion.dragged || e.type !== 'pointerup') return
+    const momentum = e.timeStamp - origin.time < 95 ? origin.speed * 160 / origin.width : 0
+    select(Math.max(0, Math.min(3, Math.round(motion.position + Math.max(-.8, Math.min(.8, momentum))))))
   }
 
-  return <section id="experience" className="block-section">
-    <h2 className="wrap">{t.experience}</h2>
-    <div className="carousel"
-      onPointerLeave={pause}
-      onFocus={e => { motion.keyboard = e.target.matches(':focus-visible') }}
-      onBlur={() => { motion.keyboard = false; pause() }}
-      onKeyDown={e => {
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-          e.preventDefault()
-          step(e.key === 'ArrowLeft' ? -1 : 1)
-        }
-      }}>
-      <button className="round" aria-label={t.previous} onClick={() => step(-1)}><ArrowLeft /></button>
-      <div className="track" ref={track}
-        onPointerDown={e => {
-          if (e.button !== 0 || !e.isPrimary) return
-          const handle = (e.target as Element).closest('button') ?? e.currentTarget
-          handle.setPointerCapture(e.pointerId)
-          motion.target = null
-          motion.dragged = false
-          motion.drag = {
-            id: e.pointerId, x: e.clientX, y: e.clientY, start: motion.position,
-            width: (e.currentTarget.firstElementChild as HTMLElement).offsetWidth * 1.06,
-          }
-        }}
-        onPointerMove={drag} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>
-        {experiences.map(job => {
-          const content = job[lang]
-          return <button key={job.date} className="job" onClick={e => {
-            if (e.detail && motion.dragged) return
-            motion.modal = true
-            select(job)
-          }}>
-            <span className="tag job-date">{job.date}</span>
-            <div className="job-body">
-              <span className="job-meta">{content.title}</span>
-              <span className="job-rule" aria-hidden="true" />
-              <strong className="job-headline">
-                {content.cardLines.map(line => <span key={line}>{line}</span>)}
-              </strong>
-            </div>
-            <span className="pill dark">{t.expand}<ArrowRight /></span>
-          </button>
-        })}
-      </div>
-      <button className="round" aria-label={t.next} onClick={() => step(1)}><ArrowRight /></button>
+  const job = experiences[index]
+  return <section className="wall" aria-label={t.experience}
+    onWheel={e => {
+      if (open || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+      if (e.timeStamp - motion.wheelTime > 180 || motion.wheelDelta * e.deltaX < 0) motion.wheelDelta = 0
+      motion.wheelTime = e.timeStamp
+      if (Math.abs(motion.wheelDelta) >= 35) return
+      motion.wheelDelta += e.deltaX
+      if (Math.abs(motion.wheelDelta) >= 35) select(index + Math.sign(e.deltaX))
+    }}
+    onKeyDown={e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        select(index + (e.key === 'ArrowLeft' ? -1 : 1))
+      }
+    }}>
+    <div className="track" ref={track}
+      onPointerDown={e => {
+        if (e.button !== 0 || !e.isPrimary) return
+        const handle = (e.target as Element).closest('button') ?? e.currentTarget
+        handle.setPointerCapture(e.pointerId)
+        motion.dragged = false
+        motion.drag = { id: e.pointerId, x: e.clientX, last: e.clientX, time: e.timeStamp,
+          speed: 0, start: motion.position, width: (e.currentTarget.firstElementChild as HTMLElement).offsetWidth }
+      }}
+      onPointerMove={drag} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>
+      {Array.from({ length: 8 }, (_, i) => {
+        const slot = i - 2
+        const id = (slot + 4) % 4
+        const centered = slot === index
+        // Keep one copy of each case visible, with a type collage on the outer edge.
+        const first = index < 2 ? index - 1 : index - 2
+        return <div className="column" key={i}>
+          <Method index={(i+5)%6} lang={lang}/>
+          {slot < first || slot >= first + 4 ? <div className="mount collage" aria-hidden="true"><b>{t.experience}</b></div> :
+            <button className="mount poster" tabIndex={centered ? 0 : -1} aria-hidden={!centered}
+              onClick={e => {
+                if (e.detail && motion.dragged) return
+                if (centered) setOpen(true)
+                else select(id)
+              }}>
+              <Poster index={id} lang={lang} />
+            </button>}
+          <Method index={6 + (i+4)%6} lang={lang}/>
+        </div>
+      })}
     </div>
-    {selected && <CaseStudy job={selected} lang={lang} close={() => {
-      motion.modal = false
-      pause()
-      select(undefined)
-    }} />}
+    <div className="controls">
+      <div className="count">( 0{index+1} / 04 )<small>{t.drag}</small></div>
+      <div className="current-job" aria-live="polite">
+        <h2>{job[lang].title.split(' · ')[0].replace('婚恋','')} · {job.poster[lang]}</h2>
+        <p>{job[lang].cardLines.join(' · ')}</p>
+      </div>
+      <button className="round" aria-label={t.previous} onClick={() => select(index - 1)}><ChevronLeft /></button>
+      <button className="round" aria-label={t.next} onClick={() => select(index + 1)}><ChevronRight /></button>
+      <button className="pill dark" onClick={() => setOpen(true)}>{t.expand}<ArrowUpRight /></button>
+    </div>
+    {open && <CaseStudy key={index} lang={lang} index={index} select={select} close={() => setOpen(false)} />}
   </section>
 }
